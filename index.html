@@ -42,7 +42,7 @@
   /* ===== NAV ===== */
   nav.top{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
   nav.top.scrolled{background:rgba(12,13,16,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
-  nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+  nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:16px;padding-top:4px}
   .logo{font-family:"Space Grotesk";font-weight:700;font-size:21px}
   .logo span{color:var(--accent)}
   nav.top ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--muted)}
@@ -141,6 +141,62 @@
   .num .tag{border:0;padding:0;background:none;width:auto;height:auto;border-radius:0;font-family:"JetBrains Mono";font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
   @media(max-width:900px){.nums{grid-template-columns:1fr 1fr}.num:nth-child(2){border-right:0}.num:nth-child(-n+2){border-bottom:1px solid var(--line)}}
   @media(max-width:420px){.nums{grid-template-columns:1fr}.num{border-right:0;border-bottom:1px solid var(--line)}.num:last-child{border-bottom:0}}
+
+
+  /* ===== PROJECT GRID ===== */
+  .pj-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .pj-count{font-size:13px;color:var(--muted)}.pj-count b{color:var(--accent);font-weight:500}
+  .pj-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+  .pj-f{font:500 13px Inter,sans-serif;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:all .25s}
+  .pj-f:hover{color:var(--text);border-color:var(--accent2)}
+  .pj-f.on{background:var(--accent);border-color:var(--accent);color:#0c0d10}
+  .pj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .pj{background:var(--bg2);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,transform .3s}
+  .pj:hover{border-color:rgba(124,92,255,.55);transform:translateY(-4px)}
+  .pj.hide{display:none}
+  .pj-shot{display:block;padding:10px 10px 0;background:linear-gradient(180deg,rgba(124,92,255,.10),transparent)}
+  .pj-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#0f1014;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0}
+  .pj-bar i{width:8px;height:8px;border-radius:50%;background:#2a2d36}
+  .pj-bar i:first-child{background:var(--accent2)}.pj-bar i:nth-child(2){background:var(--accent)}
+  .pj-bar span{margin-left:8px;font:12px "JetBrains Mono",monospace;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pj-view{position:relative;height:250px;overflow:hidden;background:#0f1014;border:1px solid var(--line);border-top:0}
+  .pj-ph{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;color:#4a4f5c}
+  .pj-view img{position:relative;display:block;width:100%;height:auto;transform:translateY(0);transition:transform 5s cubic-bezier(.45,.05,.35,1)}
+  .pj-shot:hover .pj-view img,.pj-shot:focus-visible .pj-view img{transform:translateY(calc(-100% + 250px));transition-duration:7s}
+  .pj-body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+  .pj-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .pj-tags i{font-style:normal;font:12px "JetBrains Mono",monospace;color:var(--accent2);background:rgba(124,92,255,.1);border-radius:6px;padding:3px 8px}
+  .pj h3{font-size:21px;margin-bottom:8px}
+  .pj p{font-size:14.5px;color:var(--muted);flex:1}
+  .pj-link{margin-top:16px;font-size:14px;font-weight:600;color:var(--accent);align-self:flex-start}
+  .pj-link span{display:inline-block;transition:transform .25s}.pj-link:hover span{transform:translate(3px,-3px)}
+  .pj-more-wrap{display:flex;justify-content:center;margin-top:34px}
+  .pj-more-wrap.gone{display:none}
+  .pj-note{text-align:center;margin-top:14px;font-size:13px;color:#6b7180}
+  @media(max-width:1000px){.pj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){.pj-grid{grid-template-columns:1fr}.pj-view{height:220px}.pj-shot:hover .pj-view img{transform:translateY(calc(-100% + 220px))}.pj-note{display:none}}
+  @media(hover:none){.pj-view img{transition:none}}
+
+
+  /* ===== WATER-FILL BUTTONS ===== */
+  .btn-primary,.btn-ghost,.pj-f{position:relative;overflow:hidden;isolation:isolate;clip-path:inset(0 round 999px);transition:color .45s ease,border-color .45s ease,transform .25s ease}
+  .btn-primary::before,.btn-ghost::before,.pj-f::before,.btn-primary::after,.btn-ghost::after,.pj-f::after{content:"";position:absolute;left:50%;width:260%;aspect-ratio:1;top:160%;translate:-50% 0;border-radius:42%;z-index:-1;transition:top .8s cubic-bezier(.2,.75,.2,1);animation:liquid 5s linear infinite;pointer-events:none}
+  .btn-primary::before,.btn-ghost::after,.pj-f::after{background:var(--accent2)}
+  .btn-ghost::before,.pj-f::before,.btn-primary::after{background:var(--accent);opacity:.55}
+  .btn-primary::after{opacity:1;background:var(--accent2);animation-duration:7s;border-radius:45%}
+  .btn-primary::before{opacity:.55}
+  .btn-ghost::after,.pj-f::after{background:var(--accent);opacity:1;border-radius:45%;animation-duration:7s}
+  .btn-ghost::before,.pj-f::before{background:var(--accent2);opacity:.6}
+  .btn-primary:hover::before,.btn-ghost:hover::before,.pj-f:hover::before{top:-150%}
+  .btn-primary:hover::after,.btn-ghost:hover::after,.pj-f:hover::after{top:-140%;transition-delay:.06s}
+  .btn-primary:hover{color:#fff;transform:translateY(-2px)}
+  .btn-ghost:hover,.pj-f:hover{color:#0c0d10;border-color:var(--accent);transform:translateY(-2px)}
+  .btn-primary:active,.btn-ghost:active,.pj-f:active{transform:translateY(0) scale(.97)}
+  .pj-f.on::before,.pj-f.on::after{display:none}
+  @keyframes liquid{to{rotate:360deg}}
+  @media(prefers-reduced-motion:reduce){.btn-primary::before,.btn-ghost::before,.pj-f::before,.btn-primary::after,.btn-ghost::after,.pj-f::after{animation:none}}
+  .oc-foot .tel{display:block;margin-top:6px}
+  .contact .btn svg{flex-shrink:0}
 
   /* ===== WHAT I BRING (connected diagram) ===== */
   .dg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"top top top" "left center right";column-gap:clamp(36px,6vw,80px);row-gap:clamp(48px,8vh,72px);align-items:center}
@@ -362,6 +418,7 @@
     </ul>
     <div class="oc-foot">
       <a class="mail" href="mailto:5861avijit@gmail.com">5861avijit@gmail.com</a>
+      <a class="mail tel" href="tel:+918509305861">+91 85093 05861</a>
       <div class="socials">
         <a href="https://www.linkedin.com/in/avijit-sahani-474a89262" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/Avijitsahani-lab" target="_blank" rel="noopener">GitHub</a>
@@ -375,15 +432,10 @@
   <div class="wrap">
     <div class="tag mono h-in"><span class="dot"></span> Open to remote roles</div>
     <h1><span class="ln"><span>Hi, I'm Avijit Sahani.</span></span><span class="ln"><span>I build <em>fast</em>, polished</span></span><span class="ln"><span>WordPress sites.</span></span></h1>
-    <p class="lead h-in">Mid-Senior WordPress &amp; Frontend Developer from Kolkata with 4 years of experience building pixel-perfect, high-performance websites for UK, Irish, European and international clients, often shipping a full site in 1–3 days.</p>
+    <p class="lead h-in">Mid-Senior WordPress &amp; Frontend Developer from Kolkata with 4 years of experience building pixel-perfect, high-performance websites for UK, Irish, European and international clients, with every page checked by hand on every screen size.</p>
     <div class="actions h-in">
       <a href="#work" class="btn btn-primary">See my work →</a>
       <a href="#contact" class="btn btn-ghost">Get in touch</a>
-    </div>
-    <div class="stats h-in">
-      <div><b data-count="4">4</b><span>Years in web dev</span></div>
-      <div><b data-count="340" data-plus>340+</b><span>Projects delivered</span></div>
-      <div><b>1–3</b><span>Days per full site</span></div>
     </div>
   </div>
   <div class="scroll-hint mono">Scroll <i></i></div>
@@ -397,7 +449,7 @@
       <div>
         <p>I'm a <strong>Mid-Senior Web Developer</strong> with 4 years of experience building pixel-perfect, high-performance websites and custom WordPress setups for UK, Irish, European and international clients.</p>
         <p>I'm strong in <strong>Elementor Pro, WooCommerce, HTML5, CSS3/SCSS</strong> and responsive design, with working knowledge of JavaScript, PHP and GSAP. I turn complex Figma designs into speed-optimised e-commerce and business websites with strong Core Web Vitals.</p>
-        <p>I use <strong>AI-assisted development</strong> (Claude, Cursor, ChatGPT, GitHub Copilot) to ship custom widgets, plugins, filters and animations quickly, completing full sites in 1–3 days, including single-day builds. Right now I'm learning <strong>React, Next.js, REST APIs and headless WordPress</strong>.</p>
+        <p>I use <strong>AI-assisted development</strong> (Claude, Cursor, ChatGPT, GitHub Copilot) to ship custom widgets, plugins, filters and animations quickly. Right now I'm learning <strong>React, Next.js, REST APIs and headless WordPress</strong>.</p>
       </div>
       <div class="facts">
         <div><span>Role</span>Mid-Senior Web Developer</div>
@@ -464,6 +516,24 @@
         <h3>AI &amp; tools</h3>
         <p>AI across the design-to-development workflow, with Claude used most.</p>
         <div class="chips"><i>Claude</i><i>Cursor</i><i>ChatGPT</i><i>Copilot</i><i>Gemini</i><i>Figma</i><i>VS Code</i></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h5"/><rect x="17" y="8" width="5" height="12" rx="1.2"/></svg></div>
+        <h3>Fully responsive</h3>
+        <p>Every layout rebuilt to work on desktop, laptop, tablet and mobile, not just scaled down.</p>
+        <div class="chips"><i>Mobile-first</i><i>Breakpoints</i><i>Fluid type</i><i>Touch-friendly</i></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div>
+        <h3>Manual QA, page by page</h3>
+        <p>I check every page by hand on each screen size before launch and fix anything that breaks.</p>
+        <div class="chips"><i>Page-by-page checks</i><i>Cross-browser</i><i>Forms &amp; links</i><i>Pixel checks</i></div>
+      </div>
+      <div class="card">
+        <div class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 7H6"/></svg></div>
+        <h3>WooCommerce</h3>
+        <p>Stores built and customised end to end, from product pages to filters, cart and checkout.</p>
+        <div class="chips"><i>Product setup</i><i>Custom filters</i><i>Cart &amp; checkout</i><i>Shipping rules</i><i>Payments</i></div>
       </div>
     </div>
   </div>
@@ -535,72 +605,213 @@
 
 <section id="work">
   <div class="wrap">
-    <div class="sec-head"><div class="eyebrow mono">05 / Selected work</div>
-    <h2>Recent projects</h2></div>
-    <div class="ss-outer" id="ss_outer">
-      <div class="ss-inner">
-        <div class="ss-nav" id="ss_nav">
-          <div id="ss_indicator" class="ss-indicator"></div>
-          <div id="ss_ring" class="ss-ring"><div id="ss_fill" class="ss-fill"></div></div>
-        <div class="ss-item active" data-i="0">
-          <div class="ss-number">01</div>
-          <div class="ss-name">Horus Music</div>
-          <div class="ss-desc-wrapper"><div class="ss-desc-inner">
-            <div class="ss-desc">Scroll-triggered GSAP timeline animations, an editable custom timeline widget and custom navigation menus, built in Elementor.</div>
-            <div class="ss-designation">Elementor · GSAP<a href="https://www.horusmusic.global/" target="_blank" rel="noopener">Visit ↗</a></div>
-          </div></div>
-        </div>
-        <div class="ss-item" data-i="1">
-          <div class="ss-number">02</div>
-          <div class="ss-name">Health Access Partners</div>
-          <div class="ss-desc-wrapper"><div class="ss-desc-inner">
-            <div class="ss-desc">A complete healthcare consultancy website delivered in a single working day, with two custom interactive service widgets.</div>
-            <div class="ss-designation">Elementor · Custom widgets<a href="https://healthaccesspartners.co.uk/" target="_blank" rel="noopener">Visit ↗</a></div>
-          </div></div>
-        </div>
-        <div class="ss-item" data-i="2">
-          <div class="ss-number">03</div>
-          <div class="ss-name">Softplay Supplies</div>
-          <div class="ss-desc-wrapper"><div class="ss-desc-inner">
-            <div class="ss-desc">An animated 5-slice process wheel coded from scratch and turned into a fully editable Elementor widget, like the one above.</div>
-            <div class="ss-designation">GSAP · Elementor widget<a href="https://softplaysupplies.com/" target="_blank" rel="noopener">Visit ↗</a></div>
-          </div></div>
-        </div>
-        <div class="ss-item" data-i="3">
-          <div class="ss-number">04</div>
-          <div class="ss-name">Spire Spice</div>
-          <div class="ss-desc-wrapper"><div class="ss-desc-inner">
-            <div class="ss-desc">An Irish restaurant shop built from scratch: custom product listing layout, a quick-view modal and a streamlined ordering flow.</div>
-            <div class="ss-designation">WooCommerce · JS<a href="https://spirespice.ie/" target="_blank" rel="noopener">Visit ↗</a></div>
-          </div></div>
-        </div>
-        <div class="ss-item" data-i="4">
-          <div class="ss-number">05</div>
-          <div class="ss-name">Nowe</div>
-          <div class="ss-desc-wrapper"><div class="ss-desc-inner">
-            <div class="ss-desc">A custom plugin and Elementor widget for an FAQ accordion and course filters, with schema, deep-linking and multi-criteria ACF filtering.</div>
-            <div class="ss-designation">Plugin · ACF · Schema<a href="https://nowe.vwebsite.be/" target="_blank" rel="noopener">Visit ↗</a></div>
-          </div></div>
-        </div>
-        </div>
-        <div class="ss-image-area">
-          <div class="ss-ghost" id="ss_ghost"></div>
-          <div class="ss-image-wrapper r0" id="ss_wrapper"><div class="ss-image-card">
-            <div class="ss-slide active" id="ss_slide_0"><span class="ph">Horus Music</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.horusmusic.global%2F?w=1200&h=900" alt="Horus Music website" loading="lazy" onerror="this.remove()"></div>
-            <div class="ss-slide" id="ss_slide_1"><span class="ph">Health Access Partners</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fhealthaccesspartners.co.uk%2F?w=1200&h=900" alt="Health Access Partners website" loading="lazy" onerror="this.remove()"></div>
-            <div class="ss-slide" id="ss_slide_2"><span class="ph">Softplay Supplies</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fsoftplaysupplies.com%2F?w=1200&h=900" alt="Softplay Supplies website" loading="lazy" onerror="this.remove()"></div>
-            <div class="ss-slide" id="ss_slide_3"><span class="ph">Spire Spice</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fspirespice.ie%2F?w=1200&h=900" alt="Spire Spice website" loading="lazy" onerror="this.remove()"></div>
-            <div class="ss-slide" id="ss_slide_4"><span class="ph">Nowe</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fnowe.vwebsite.be%2F?w=1200&h=900" alt="Nowe website" loading="lazy" onerror="this.remove()"></div>
-          </div></div>
-        </div>
-      </div>
+    <div class="sec-head pj-head"><div><div class="eyebrow mono">05 / Selected work</div>
+    <h2>Recent projects</h2></div><p class="pj-count mono"><b>16</b> shown of 340+ worked on</p></div>
+    <div class="pj-filters" id="pjFilters" role="tablist">
+      <button type="button" class="pj-f on" data-f="all">All</button>
+      <button type="button" class="pj-f" data-f="build">Full builds</button>
+      <button type="button" class="pj-f" data-f="anim">Animation</button>
+      <button type="button" class="pj-f" data-f="widgets">Custom widgets</button>
+      <button type="button" class="pj-f" data-f="design">UI/UX design</button>
+      <button type="button" class="pj-f" data-f="woo">WooCommerce</button>
+      <button type="button" class="pj-f" data-f="plugins">Plugins</button>
     </div>
-    <div class="more-work">
-      <a href="https://www.bullmotifminispares.co.uk/" target="_blank" rel="noopener"><b>Bull Motif Mini Spares</b>WooCommerce store with a custom PHP product filter ↗</a>
-      <a href="https://aurivantek.co.uk/" target="_blank" rel="noopener"><b>Aurivantek</b>Full build with a reusable custom “Teams” tab widget ↗</a>
-      <a href="https://robusmarketing.com/" target="_blank" rel="noopener"><b>Robus Marketing</b>Agency site with custom UI animations ↗</a>
-      <div><b>And more</b>Stepping Stones &amp; Red Jacket, Tier Global, Dentstock, Archus, Axius, Hekwinkel, Rufus Renovatie</div>
+    <div class="pj-grid" id="pjGrid">
+      <article class="pj" data-cat="anim widgets">
+        <a class="pj-shot" href="https://www.horusmusic.global/" target="_blank" rel="noopener" aria-label="Open Horus Music">
+          <div class="pj-bar"><i></i><i></i><i></i><span>horusmusic.global</span></div>
+          <div class="pj-view"><span class="pj-ph mono">horusmusic.global</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.horusmusic.global%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Horus Music" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>Elementor</i><i>GSAP</i><i>Custom widget</i></div>
+          <h3>Horus Music</h3>
+          <p>Scroll-triggered GSAP timeline animations, an editable custom timeline widget and custom navigation menus.</p>
+          <a class="pj-link" href="https://www.horusmusic.global/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="design build">
+        <a class="pj-shot" href="https://mcelligottoils.ie/" target="_blank" rel="noopener" aria-label="Open McElligott Oils">
+          <div class="pj-bar"><i></i><i></i><i></i><span>mcelligottoils.ie</span></div>
+          <div class="pj-view"><span class="pj-ph mono">mcelligottoils.ie</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fmcelligottoils.ie%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of McElligott Oils" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>UI/UX design</i><i>Development</i></div>
+          <h3>McElligott Oils</h3>
+          <p>UI and UX design and development, both done by me, from the first wireframe to launch.</p>
+          <a class="pj-link" href="https://mcelligottoils.ie/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="widgets">
+        <a class="pj-shot" href="https://tier-global.com/" target="_blank" rel="noopener" aria-label="Open Tier Global">
+          <div class="pj-bar"><i></i><i></i><i></i><span>tier-global.com</span></div>
+          <div class="pj-view"><span class="pj-ph mono">tier-global.com</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Ftier-global.com%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Tier Global" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>Custom slider</i><i>Menu design</i></div>
+          <h3>Tier Global</h3>
+          <p>A custom gallery slider and a fully styled navigation menu.</p>
+          <a class="pj-link" href="https://tier-global.com/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="anim widgets build">
+        <a class="pj-shot" href="https://aurivantek.co.uk/" target="_blank" rel="noopener" aria-label="Open Aurivantek">
+          <div class="pj-bar"><i></i><i></i><i></i><span>aurivantek.co.uk</span></div>
+          <div class="pj-view"><span class="pj-ph mono">aurivantek.co.uk</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Faurivantek.co.uk%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Aurivantek" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>Animation</i><i>Custom widgets</i></div>
+          <h3>Aurivantek</h3>
+          <p>Animated sections and new custom widgets, including a reusable Teams tab widget.</p>
+          <a class="pj-link" href="https://aurivantek.co.uk/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="anim widgets">
+        <a class="pj-shot" href="https://softplaysupplies.com/" target="_blank" rel="noopener" aria-label="Open Softplay Supplies">
+          <div class="pj-bar"><i></i><i></i><i></i><span>softplaysupplies.com</span></div>
+          <div class="pj-view"><span class="pj-ph mono">softplaysupplies.com</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fsoftplaysupplies.com%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Softplay Supplies" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>GSAP</i><i>Elementor widget</i></div>
+          <h3>Softplay Supplies</h3>
+          <p>An animated 5-slice process wheel coded from scratch and turned into an editable Elementor widget.</p>
+          <a class="pj-link" href="https://softplaysupplies.com/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="anim">
+        <a class="pj-shot" href="https://vandiedonck.be/" target="_blank" rel="noopener" aria-label="Open Van Diedonck">
+          <div class="pj-bar"><i></i><i></i><i></i><span>vandiedonck.be</span></div>
+          <div class="pj-view"><span class="pj-ph mono">vandiedonck.be</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fvandiedonck.be%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Van Diedonck" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>Hover effects</i><i>Animation</i></div>
+          <h3>Van Diedonck</h3>
+          <p>Smooth, polished hover effects across the whole site.</p>
+          <a class="pj-link" href="https://vandiedonck.be/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="build widgets">
+        <a class="pj-shot" href="https://healthaccesspartners.co.uk/" target="_blank" rel="noopener" aria-label="Open Health Access Partners">
+          <div class="pj-bar"><i></i><i></i><i></i><span>healthaccesspartners.co.uk</span></div>
+          <div class="pj-view"><span class="pj-ph mono">healthaccesspartners.co.uk</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fhealthaccesspartners.co.uk%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Health Access Partners" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>Elementor</i><i>Custom widgets</i></div>
+          <h3>Health Access Partners</h3>
+          <p>A complete healthcare consultancy site with two custom interactive service widgets.</p>
+          <a class="pj-link" href="https://healthaccesspartners.co.uk/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="woo build">
+        <a class="pj-shot" href="https://spirespice.ie/" target="_blank" rel="noopener" aria-label="Open Spire Spice">
+          <div class="pj-bar"><i></i><i></i><i></i><span>spirespice.ie</span></div>
+          <div class="pj-view"><span class="pj-ph mono">spirespice.ie</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fspirespice.ie%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Spire Spice" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>WooCommerce</i><i>JavaScript</i></div>
+          <h3>Spire Spice</h3>
+          <p>An Irish restaurant shop built from scratch: custom product layout, quick-view modal and a streamlined order flow.</p>
+          <a class="pj-link" href="https://spirespice.ie/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="build">
+        <a class="pj-shot" href="https://steelcraftscaffolding.co.uk/" target="_blank" rel="noopener" aria-label="Open Steel-Craft Scaffolding">
+          <div class="pj-bar"><i></i><i></i><i></i><span>steelcraftscaffolding.co.uk</span></div>
+          <div class="pj-view"><span class="pj-ph mono">steelcraftscaffolding.co.uk</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fsteelcraftscaffolding.co.uk%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Steel-Craft Scaffolding" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>Elementor</i><i>Full build</i></div>
+          <h3>Steel-Craft Scaffolding</h3>
+          <p>A full Elementor build from the client&#x27;s design.</p>
+          <a class="pj-link" href="https://steelcraftscaffolding.co.uk/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="plugins widgets">
+        <a class="pj-shot" href="https://nowe.vwebsite.be/" target="_blank" rel="noopener" aria-label="Open Nowe">
+          <div class="pj-bar"><i></i><i></i><i></i><span>nowe.vwebsite.be</span></div>
+          <div class="pj-view"><span class="pj-ph mono">nowe.vwebsite.be</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fnowe.vwebsite.be%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Nowe" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>Plugin</i><i>ACF</i><i>Schema</i></div>
+          <h3>Nowe</h3>
+          <p>A custom plugin and Elementor widget for an FAQ accordion and course filters, with schema and ACF filtering.</p>
+          <a class="pj-link" href="https://nowe.vwebsite.be/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="build">
+        <a class="pj-shot" href="https://eetcafegemeentehuis.be/" target="_blank" rel="noopener" aria-label="Open Eetcafé Gemeentehuis">
+          <div class="pj-bar"><i></i><i></i><i></i><span>eetcafegemeentehuis.be</span></div>
+          <div class="pj-view"><span class="pj-ph mono">eetcafegemeentehuis.be</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Feetcafegemeentehuis.be%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Eetcafé Gemeentehuis" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>One page</i><i>Elementor</i></div>
+          <h3>Eetcafé Gemeentehuis</h3>
+          <p>A clean single-page layout for a Belgian café.</p>
+          <a class="pj-link" href="https://eetcafegemeentehuis.be/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="woo plugins">
+        <a class="pj-shot" href="https://www.bullmotifminispares.co.uk/" target="_blank" rel="noopener" aria-label="Open Bull Motif Mini Spares">
+          <div class="pj-bar"><i></i><i></i><i></i><span>bullmotifminispares.co.uk</span></div>
+          <div class="pj-view"><span class="pj-ph mono">bullmotifminispares.co.uk</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.bullmotifminispares.co.uk%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Bull Motif Mini Spares" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>WooCommerce</i><i>PHP filter</i></div>
+          <h3>Bull Motif Mini Spares</h3>
+          <p>A WooCommerce store with a custom PHP product filter.</p>
+          <a class="pj-link" href="https://www.bullmotifminispares.co.uk/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="build">
+        <a class="pj-shot" href="https://uneeq.be/" target="_blank" rel="noopener" aria-label="Open Uneeq">
+          <div class="pj-bar"><i></i><i></i><i></i><span>uneeq.be</span></div>
+          <div class="pj-view"><span class="pj-ph mono">uneeq.be</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Funeeq.be%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Uneeq" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>WordPress</i></div>
+          <h3>Uneeq</h3>
+          <p>Website build in WordPress.</p>
+          <a class="pj-link" href="https://uneeq.be/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="build">
+        <a class="pj-shot" href="https://axius.be/" target="_blank" rel="noopener" aria-label="Open Axius">
+          <div class="pj-bar"><i></i><i></i><i></i><span>axius.be</span></div>
+          <div class="pj-view"><span class="pj-ph mono">axius.be</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Faxius.be%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Axius" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>WordPress</i><i>Full build</i></div>
+          <h3>Axius</h3>
+          <p>A simple, functional website that does exactly what the business needs.</p>
+          <a class="pj-link" href="https://axius.be/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="anim">
+        <a class="pj-shot" href="https://robusmarketing.com/" target="_blank" rel="noopener" aria-label="Open Robus Marketing">
+          <div class="pj-bar"><i></i><i></i><i></i><span>robusmarketing.com</span></div>
+          <div class="pj-view"><span class="pj-ph mono">robusmarketing.com</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Frobusmarketing.com%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Robus Marketing" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>Animation</i><i>Agency</i></div>
+          <h3>Robus Marketing</h3>
+          <p>An agency site with custom UI animations.</p>
+          <a class="pj-link" href="https://robusmarketing.com/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
+      <article class="pj" data-cat="build">
+        <a class="pj-shot" href="https://tobyburns.net/" target="_blank" rel="noopener" aria-label="Open Toby Burns">
+          <div class="pj-bar"><i></i><i></i><i></i><span>tobyburns.net</span></div>
+          <div class="pj-view"><span class="pj-ph mono">tobyburns.net</span><img loading="lazy" src="https://s0.wp.com/mshots/v1/https%3A%2F%2Ftobyburns.net%2F?w=800&h=1800&vpw=1280&vph=2880" alt="Screenshot of Toby Burns" onerror="this.remove()"></div>
+        </a>
+        <div class="pj-body">
+          <div class="pj-tags"><i>WordPress</i></div>
+          <h3>Toby Burns</h3>
+          <p>Website build in WordPress.</p>
+          <a class="pj-link" href="https://tobyburns.net/" target="_blank" rel="noopener">Visit site <span>↗</span></a>
+        </div>
+      </article>
     </div>
+    <div class="pj-more-wrap"><button type="button" class="btn btn-ghost" id="pjMore">Show all projects</button></div>
+    <p class="pj-note">Hover a screenshot to scroll through the live page.</p>
   </div>
 </section>
 
@@ -614,7 +825,7 @@
         <div class="step step-bottom"><div class="step-circle"></div><div class="step-content"><div class="step-label"><small>Oct 2022 — Apr 2023</small>HTML Developer</div><div class="step-description"><b>BTN Infosolution</b>Clean, semantic HTML/CSS mockups and mobile-first Bootstrap layouts.</div></div></div>
         <div class="step step-top"><div class="step-circle"></div><div class="step-content"><div class="step-label"><small>May 2023 — Jul 2024</small>WordPress Developer</div><div class="step-description"><b>Webskitters Technology</b>Promoted from HTML Developer after 7 months. Pixel-perfect Elementor builds and WooCommerce platforms with ACF Pro.</div></div></div>
         <div class="step step-bottom"><div class="step-circle"></div><div class="step-content"><div class="step-label"><small>Aug 2024 — Nov 2024</small>WordPress Developer</div><div class="step-description"><b>Goranggo Solutions (GoWebbo)</b>Conversion-focused medical and dental websites with Cornerstone, SCSS and ACF.</div></div></div>
-        <div class="step step-top"><div class="step-circle"></div><div class="step-content"><div class="step-label"><small>Dec 2024 — Present</small>Mid-Senior Web Developer</div><div class="step-description"><b>Outright Solutions (Crescentek)</b>Custom plugins and widgets, GSAP animation and Core Web Vitals work for UK, Irish and European clients, at 1–3 days per site.</div></div></div>
+        <div class="step step-top"><div class="step-circle"></div><div class="step-content"><div class="step-label"><small>Dec 2024 — Present</small>Mid-Senior Web Developer</div><div class="step-description"><b>Outright Solutions (Crescentek)</b>Custom plugins and widgets, GSAP animation and Core Web Vitals work for UK, Irish and European clients.</div></div></div>
       </div>
     </div>
   </div>
@@ -627,6 +838,7 @@
     <p>Open to full-time and remote roles where I can keep building and learning. Drop me a line.</p>
     <div class="actions">
       <a href="mailto:5861avijit@gmail.com" class="btn btn-primary">5861avijit@gmail.com</a>
+      <a href="tel:+918509305861" class="btn btn-ghost"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2z"/></svg>+91 85093 05861</a>
       <a href="https://www.linkedin.com/in/avijit-sahani-474a89262" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
       <a href="https://github.com/Avijitsahani-lab" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
     </div>
@@ -813,9 +1025,8 @@
     .to('#process .lines',{opacity:1,duration:1},'-=0.6');
 
   /* work */
-  gsap.from('.ss-item',{x:-40,opacity:0,duration:.7,stagger:.09,ease:'power3.out',scrollTrigger:{trigger:'.ss-nav',start:'top 82%'}});
-  gsap.from('.ss-image-area',{x:80,opacity:0,rotate:6,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'.ss-inner',start:'top 80%'}});
-  ScrollTrigger.batch('.more-work > *',{start:'top 92%',once:true,onEnter:function(b){gsap.from(b,{y:40,opacity:0,duration:.7,stagger:.1,ease:'power3.out'})}});
+  gsap.from('.pj-filters .pj-f',{y:16,opacity:0,duration:.5,stagger:.05,ease:'power2.out',scrollTrigger:{trigger:'#pjFilters',start:'top 90%'}});
+  ScrollTrigger.batch('.pj',{start:'top 92%',once:true,onEnter:function(b){gsap.from(b,{y:50,opacity:0,duration:.8,stagger:.12,ease:'power3.out'})}});
 
   /* experience timeline */
   var mob=window.innerWidth<=860, circles=$$('.tl .step-circle'), labels=$$('.tl .step-label'), descs=$$('.tl .step-description');
@@ -832,6 +1043,26 @@
 
   window.addEventListener('load',function(){ScrollTrigger.refresh();drawLines();});
 })();
+
+  /* ===== project grid: filter + show more ===== */
+  (function(){
+    var grid=document.getElementById('pjGrid'); if(!grid) return;
+    var cards=[].slice.call(grid.querySelectorAll('.pj')), more=document.getElementById('pjMore'), wrap=more.parentNode,
+        btns=[].slice.call(document.querySelectorAll('#pjFilters .pj-f')), LIMIT=9, f='all', open=false;
+    function apply(){
+      var shown=0, match=cards.filter(function(c){return f==='all'||c.dataset.cat.split(' ').indexOf(f)>-1});
+      cards.forEach(function(c){c.classList.add('hide')});
+      match.forEach(function(c,i){ if(open||f!=='all'||i<LIMIT){c.classList.remove('hide');shown++} });
+      wrap.classList.toggle('gone', open||f!=='all'||match.length<=LIMIT);
+      if(window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+        gsap.fromTo(cards.filter(function(c){return !c.classList.contains('hide')}),{y:24,opacity:0},{y:0,opacity:1,duration:.5,stagger:.05,ease:'power2.out',overwrite:true});
+        if(window.ScrollTrigger) ScrollTrigger.refresh();
+      }
+    }
+    btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.classList.toggle('on',x===b)});f=b.dataset.f;apply()})});
+    more.addEventListener('click',function(){open=true;apply()});
+    cards.forEach(function(c,i){if(i>=LIMIT)c.classList.add('hide')}); if(cards.length<=LIMIT) wrap.classList.add('gone');
+  })();
 </script>
 </body>
 </html>
