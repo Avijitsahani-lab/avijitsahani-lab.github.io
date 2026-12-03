@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avijit Sahani — Mid-Senior WordPress &amp; Frontend Developer</title>
+<meta name="description" content="Avijit Sahani — Mid-Senior WordPress & Frontend Developer in Kolkata. Elementor Pro, WooCommerce, custom plugins and widgets, GSAP animation, Core Web Vitals. 4 years of experience. Open to remote roles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0d10; --bg2:#14161b; --line:#23262e; --text:#e9eaee; --muted:#9aa0ad;
+    --accent:#c6f432; --accent2:#7c5cff;
+    --radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"JetBrains Mono",monospace}
+  h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.05;letter-spacing:-.02em}
+
+  /* nav */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(12px);background:rgba(12,13,16,.7);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-family:"Space Grotesk";font-weight:700;font-size:20px}
+  .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--muted)}
+  nav ul a:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .2s, background .2s}
+  .btn-primary{background:var(--accent);color:#0c0d10}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--muted)}
+  @media(max-width:760px){nav ul{display:none}}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;align-items:center;padding-top:64px;position:relative}
+  .hero::before{content:"";position:absolute;width:620px;height:620px;right:-160px;top:12%;background:radial-gradient(circle,rgba(124,92,255,.35),transparent 65%);filter:blur(30px);pointer-events:none}
+  .tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 14px;border-radius:999px;margin-bottom:28px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  .hero h1{font-size:clamp(40px,5.6vw,74px);font-weight:700}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .hero p.lead{max-width:640px;margin:28px 0 36px;font-size:clamp(16px,2vw,19px);color:var(--muted)}
+  .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero .wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:56px;align-items:center}
+  .photo{position:relative;justify-self:end;width:100%;max-width:360px}
+  .photo img{display:block;width:100%;aspect-ratio:6/7;object-fit:cover;border-radius:28px;border:1px solid var(--line);filter:grayscale(.15) contrast(1.05)}
+  .photo::after{content:"";position:absolute;inset:14px -14px -14px 14px;border:2px solid var(--accent);border-radius:28px;z-index:-1}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.photo{justify-self:start;max-width:260px;order:-1;margin-top:24px}}
+  .stats{display:flex;gap:48px;margin-top:64px;flex-wrap:wrap}
+  .stats b{display:block;font-family:"Space Grotesk";font-size:40px;color:var(--text)}
+  .stats span{font-size:13px;color:var(--muted)}
+
+  section{padding:110px 0;border-top:1px solid var(--line)}
+  .eyebrow{font-size:13px;color:var(--accent);margin-bottom:14px;letter-spacing:.08em;text-transform:uppercase}
+  section h2{font-size:clamp(34px,5vw,56px);margin-bottom:48px;max-width:760px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}
+  .about p{color:var(--muted);margin-bottom:18px;font-size:17px}
+  .about p strong{color:var(--text);font-weight:600}
+  .facts{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .facts div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line);font-size:15px}
+  .facts div:last-child{border:0}
+  .facts span{color:var(--muted)}
+  @media(max-width:860px){.about{grid-template-columns:1fr}}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:border-color .25s, transform .25s}
+  .card:hover{border-color:#3a3f4b;transform:translateY(-4px)}
+  .card h3{font-size:21px;margin:14px 0 10px}
+  .card p{color:var(--muted);font-size:15px}
+  .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(198,244,50,.1);color:var(--accent);font-family:"JetBrains Mono";font-weight:500}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chips i{font-style:normal;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+
+  /* work */
+  .work{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .work .card{display:flex;flex-direction:column;min-height:260px}
+  .work .kind{font-size:12px;color:var(--accent2);text-transform:uppercase;letter-spacing:.08em}
+  .work .card h3{font-size:24px}
+  .work .card .chips{margin-top:auto;padding-top:20px}
+  .work .card.wide{grid-column:span 2;min-height:0}
+  .work .card.big{grid-column:span 2;background:linear-gradient(135deg,#171a12,#14161b 60%)}
+  @media(max-width:760px){.work{grid-template-columns:1fr}.work .card.big,.work .card.wide{grid-column:auto}}
+
+  /* timeline */
+  .timeline{position:relative;padding-left:28px}
+  .timeline::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .job{position:relative;padding:0 0 44px}
+  .job::before{content:"";position:absolute;left:-28px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+  .job.now::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 14px var(--accent)}
+  .job .when{font-size:13px;color:var(--muted)}
+  .job h3{font-size:24px;margin:4px 0}
+  .job .co{color:var(--accent)}
+  .job p,.job li{color:var(--muted);max-width:720px;margin-top:6px}
+  .job ul{padding-left:18px;margin-top:8px}
+  .visit{margin-top:14px;font-size:13px;color:var(--accent)}
+  .visit:hover{text-decoration:underline}
+
+  /* contact */
+  .contact{text-align:center}
+  .contact h2{margin:0 auto 22px}
+  .contact p{color:var(--muted);max-width:560px;margin:0 auto 36px;font-size:17px}
+  .contact .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+  .reveal{opacity:0;transform:translateY(30px)}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">Avijit<span>.</span></a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+    </ul>
+    <a href="#contact" class="btn btn-primary">Hire me</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+   <div>
+    <div class="tag mono reveal"><span class="dot"></span> Open to remote roles</div>
+    <h1 class="reveal">Hi, I'm Avijit Sahani.<br>I build <em>fast</em>, polished<br>WordPress sites.</h1>
+    <p class="lead reveal">Mid-Senior WordPress &amp; Frontend Developer from Kolkata with 4 years of experience building pixel-perfect, high-performance websites for UK, Irish, European and international clients, often shipping a full site in 1–3 days.</p>
+    <div class="actions reveal">
+      <a href="#work" class="btn btn-primary">See my work →</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+    <div class="stats reveal">
+      <div><b data-count="4">0</b><span>Years in web dev</span></div>
+      <div><b data-count="15" data-plus>0</b><span>International builds</span></div>
+      <div><b>1–3</b><span>Days per full site</span></div>
+    </div>
+   </div>
+    <div class="photo reveal"><img src="avijit.jpg" alt="Avijit Sahani" width="360" height="420"></div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow mono">01 / About</div>
+    <h2 class="reveal">Figma to fast, pixel-perfect WordPress.</h2>
+    <div class="about">
+      <div class="reveal">
+        <p>I'm a <strong>Mid-Senior Web Developer</strong> with 4 years of experience building pixel-perfect, high-performance websites and custom WordPress setups for UK, Irish, European and international clients.</p>
+        <p>I'm strong in <strong>Elementor Pro, WooCommerce, HTML5, CSS3/SCSS</strong> and responsive design, with working knowledge of JavaScript, PHP and GSAP. I turn complex Figma designs into speed-optimised e-commerce and business websites with strong Core Web Vitals.</p>
+        <p>I use <strong>AI-assisted development</strong> (Claude, Cursor, ChatGPT, GitHub Copilot) to ship custom widgets, plugins, filters and animations quickly, completing full sites in 1–3 days, including single-day builds. Right now I'm learning <strong>React, Next.js, REST APIs and headless WordPress</strong>.</p>
+      </div>
+      <div class="facts reveal">
+        <div><span>Role</span>Mid-Senior Web Developer</div>
+        <div><span>Company</span>Outright Solutions (Crescentek)</div>
+        <div><span>Experience</span>4 years</div>
+        <div><span>Based in</span>Dum Dum, Kolkata</div>
+        <div><span>Education</span>B.A. General, Burdwan University</div>
+        <div><span>Languages</span>Bengali, Hindi, English</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow mono">02 / Skills</div>
+    <h2 class="reveal">What I work with every day</h2>
+    <div class="skills">
+      <div class="card reveal">
+        <div class="icon">&lt;/&gt;</div>
+        <h3>Frontend</h3>
+        <p>Semantic, responsive, cross-browser markup and styling.</p>
+        <div class="chips"><i>JavaScript ES6+</i><i>HTML5</i><i>CSS3</i><i>SCSS/SASS</i><i>Bootstrap</i><i>Schema.org</i></div>
+      </div>
+      <div class="card reveal">
+        <div class="icon">WP</div>
+        <h3>WordPress &amp; CMS</h3>
+        <p>Custom plugins, PHP shortcodes and custom builder widgets, AI-assisted.</p>
+        <div class="chips"><i>PHP</i><i>WooCommerce</i><i>ACF Pro</i><i>CPT UI</i><i>Gravity Forms</i><i>CF7</i></div>
+      </div>
+      <div class="card reveal">
+        <div class="icon">▦</div>
+        <h3>Page builders</h3>
+        <p>Complex Figma designs rebuilt as modular, pixel-perfect pages.</p>
+        <div class="chips"><i>Elementor Pro</i><i>Cornerstone</i><i>Beaver Builder</i><i>Divi</i></div>
+      </div>
+      <div class="card reveal">
+        <div class="icon">~</div>
+        <h3>Animation</h3>
+        <p>Interactive wheels, scroll-triggered timelines and smooth micro-interactions.</p>
+        <div class="chips"><i>GSAP</i><i>ScrollTrigger</i><i>CSS Keyframes</i></div>
+      </div>
+      <div class="card reveal">
+        <div class="icon">⚡</div>
+        <h3>Performance</h3>
+        <p>Faster pages and better scores on commercial and e-commerce sites.</p>
+        <div class="chips"><i>Core Web Vitals</i><i>Page Speed</i><i>Cross-device testing</i><i>Accessibility</i></div>
+      </div>
+      <div class="card reveal">
+        <div class="icon">AI</div>
+        <h3>AI &amp; tools</h3>
+        <p>AI across the design-to-development workflow, with Claude used most.</p>
+        <div class="chips"><i>Claude</i><i>Cursor</i><i>ChatGPT</i><i>Copilot</i><i>Gemini</i><i>Figma</i><i>VS Code</i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow mono">03 / Selected work</div>
+    <h2 class="reveal">Selected projects</h2>
+    <div class="work">
+      <div class="card big reveal">
+        <span class="kind mono">Elementor + GSAP</span>
+        <h3>Horus Music</h3>
+        <p>Scroll-triggered timeline animations, an editable custom timeline widget and custom navigation menus, built with AI assistance.</p>
+        <div class="chips"><i>Elementor</i><i>GSAP</i><i>Custom widget</i></div>
+        <a class="visit mono" href="https://www.horusmusic.global/" target="_blank" rel="noopener">Visit site ↗</a>
+      </div>
+      <div class="card reveal">
+        <span class="kind mono">Healthcare consultancy</span>
+        <h3>Health Access Partners</h3>
+        <p>The complete website delivered in a single working day, with two custom widgets adding interactivity to “Our Core Services”.</p>
+        <div class="chips"><i>Elementor</i><i>Custom widgets</i></div>
+        <a class="visit mono" href="https://healthaccesspartners.co.uk/" target="_blank" rel="noopener">Visit site ↗</a>
+      </div>
+      <div class="card reveal">
+        <span class="kind mono">WooCommerce</span>
+        <h3>Bull Motif Mini Spares</h3>
+        <p>Automotive parts store built with Elementor, with a custom PHP product filter.</p>
+        <div class="chips"><i>WooCommerce</i><i>PHP filter</i></div>
+        <a class="visit mono" href="https://www.bullmotifminispares.co.uk/" target="_blank" rel="noopener">Visit site ↗</a>
+      </div>
+      <div class="card reveal">
+        <span class="kind mono">Restaurant e-commerce</span>
+        <h3>Spire Spice</h3>
+        <p>Irish restaurant shop built from scratch: custom product listing layout, a dynamic quick-view modal and a streamlined ordering flow.</p>
+        <div class="chips"><i>WooCommerce</i><i>JS modal</i></div>
+        <a class="visit mono" href="https://spirespice.ie/" target="_blank" rel="noopener">Visit site ↗</a>
+      </div>
+      <div class="card reveal">
+        <span class="kind mono">Custom Elementor widget</span>
+        <h3>Softplay Supplies</h3>
+        <p>Animated 5-slice process wheel coded from scratch and turned into a fully manageable Elementor widget with hover info boxes.</p>
+        <div class="chips"><i>GSAP</i><i>Elementor widget</i></div>
+        <a class="visit mono" href="https://softplaysupplies.com/" target="_blank" rel="noopener">Visit site ↗</a>
+      </div>
+      <div class="card reveal">
+        <span class="kind mono">Custom plugin</span>
+        <h3>Nowe</h3>
+        <p>WordPress plugin and Elementor widget for an FAQ accordion and course filters, with Schema markup, deep-linking and multi-criteria ACF filtering.</p>
+        <div class="chips"><i>Plugin</i><i>ACF</i><i>Schema</i></div>
+        <a class="visit mono" href="https://nowe.vwebsite.be/" target="_blank" rel="noopener">Visit site ↗</a>
+      </div>
+      <div class="card reveal">
+        <span class="kind mono">Full build</span>
+        <h3>Aurivantek</h3>
+        <p>Entire site built from scratch, including a custom-coded “Teams” tab widget engineered as a reusable, dynamic component.</p>
+        <div class="chips"><i>Elementor</i><i>Reusable widget</i></div>
+        <a class="visit mono" href="https://aurivantek.co.uk/" target="_blank" rel="noopener">Visit site ↗</a>
+      </div>
+      <div class="card reveal">
+        <span class="kind mono">Agency website</span>
+        <h3>Robus Marketing</h3>
+        <p>Digital marketing agency site with custom UI animations and multi-condition frontend logic.</p>
+        <div class="chips"><i>Animation</i><i>JavaScript</i></div>
+        <a class="visit mono" href="https://robusmarketing.com/" target="_blank" rel="noopener">Visit site ↗</a>
+      </div>
+      <div class="card reveal">
+        <span class="kind mono">Sibling brands</span>
+        <h3>Stepping Stones Training &amp; Red Jacket</h3>
+        <p>Custom WordPress frontend builds for two sister brand sites, with responsive styling and structured cross-linking between them.</p>
+        <div class="chips"><i>WordPress</i><i>Responsive</i></div>
+      </div>
+      <div class="card wide reveal">
+        <span class="kind mono">More international builds</span>
+        <h3>And many more</h3>
+        <p>Tier Global, Dentstock, Archus, Axius, Hekwinkel and Rufus Renovatie, plus ongoing agency work across the UK, Ireland and Europe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow mono">04 / Experience</div>
+    <h2 class="reveal">Where I've worked</h2>
+    <div class="timeline">
+      <div class="job now reveal">
+        <div class="when mono">Dec 2024 — Present</div>
+        <h3>Mid-Senior Web Developer <span class="co">· Outright Solutions (Crescentek)</span></h3>
+        <ul>
+          <li>Build WordPress websites for UK, Irish, European and international agency clients, with custom plugins, PHP shortcodes and custom Elementor, Cornerstone and Beaver Builder widgets.</li>
+          <li>Create interactive UI and animation with GSAP, JavaScript and CSS keyframes, including interactive wheels and scroll-triggered timelines.</li>
+          <li>Deliver ACF-based filter bars and custom WooCommerce product filtering and listing layouts.</li>
+          <li>Optimise page speed, Core Web Vitals and responsiveness, using AI tools to cut turnaround to 1–3 days per site.</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <div class="when mono">Aug 2024 — Nov 2024</div>
+        <h3>WordPress Developer <span class="co">· Goranggo Solutions (GoWebbo)</span></h3>
+        <ul>
+          <li>Built and managed conversion-focused medical and dental websites for international clients.</li>
+          <li>Delivered sites from mockup to production with Cornerstone, custom CSS/SCSS and ACF-driven dynamic content.</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <div class="when mono">May 2023 — Jul 2024</div>
+        <h3>WordPress Developer <span class="co">· Webskitters Technology Solutions</span></h3>
+        <ul>
+          <li>Promoted from HTML Developer to full-time WordPress Developer after 7 months.</li>
+          <li>Turned complex Figma designs into modular, pixel-perfect Elementor builds and worked with backend engineers on custom PHP widgets.</li>
+          <li>Built advanced WooCommerce platforms with ACF Pro and CPT UI, ahead of agency deadlines.</li>
+        </ul>
+      </div>
+      <div class="job reveal">
+        <div class="when mono">Oct 2022 — Apr 2023</div>
+        <h3>HTML Developer <span class="co">· BTN Infosolution</span></h3>
+        <ul>
+          <li>Wrote clean, semantic, accessible HTML/CSS mockups and mobile-first Bootstrap layouts.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="eyebrow mono">05 / Contact</div>
+    <h2 class="reveal">Let's build something together.</h2>
+    <p class="reveal">Open to full-time and remote roles where I can keep building and learning. Drop me a line.</p>
+    <div class="actions reveal">
+      <a href="mailto:5861avijit@gmail.com" class="btn btn-primary">5861avijit@gmail.com</a>
+      <a href="https://www.linkedin.com/in/avijit-sahani-474a89262" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn</a>
+      <a href="https://github.com/Avijitsahani-lab" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Avijit Sahani</span>
+    <span class="mono">Dum Dum, Kolkata, India</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.gsap && !reduce) {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.to('.hero .reveal', {opacity:1, y:0, duration:.9, ease:'power3.out', stagger:.12});
+    gsap.utils.toArray('section .reveal').forEach(el => {
+      gsap.to(el, {opacity:1, y:0, duration:.8, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 88%'}});
+    });
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const end = +el.dataset.count, plus = el.hasAttribute('data-plus');
+      const o = {v:0};
+      gsap.to(o, {v:end, duration:1.6, delay:.6, ease:'power2.out', onUpdate(){ el.textContent = Math.round(o.v) + (plus ? '+' : ''); }});
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+    document.querySelectorAll('[data-count]').forEach(el => el.textContent = el.dataset.count + (el.hasAttribute('data-plus') ? '+' : ''));
+  }
+</script>
+</body>
+</html>
