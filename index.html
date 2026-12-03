@@ -130,10 +130,17 @@
   /* ===== WHAT I BRING (connected diagram) ===== */
   .dg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"top top top" "left center right";column-gap:clamp(36px,6vw,80px);row-gap:clamp(48px,8vh,72px);align-items:center}
   .dg-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
-  .dg-lines .base{fill:none;stroke:#2f333d;stroke-width:2}
-  .dg-lines .flow{fill:none;stroke:url(#dgGrad);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:14 220;animation:flow 3.2s linear infinite}
-  .dg-lines .knot{fill:var(--accent)}
-  @keyframes flow{to{stroke-dashoffset:-234}}
+  .dg-lines .base{fill:none;stroke:rgba(198,244,50,.22);stroke-width:2}
+  .dg-lines .flow{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-dasharray:6 12;animation:flow .9s linear infinite}
+  .dg-lines .knot{fill:var(--bg);stroke:var(--accent);stroke-width:2}
+  .dg-lines .knot.k2{stroke:var(--accent2)}
+  @keyframes flow{to{stroke-dashoffset:-18}}
+  @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+  .dg-box::before,.dg-center::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 55%,var(--accent2) 72%,var(--accent) 88%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:bspin 4s linear infinite;pointer-events:none}
+  .dg-left::before{animation-delay:-1.3s}.dg-right::before{animation-delay:-2.6s}
+  .dg-center::before{inset:-7px;padding:2px;background:conic-gradient(from var(--ang),transparent 0 50%,var(--accent2) 75%,var(--accent) 100%);animation-duration:2.6s}
+  @keyframes bspin{to{--ang:360deg}}
+  @media(prefers-reduced-motion:reduce){.dg-box::before,.dg-center::before,.dg-lines .flow{animation:none}}
   .dg-box{position:relative;z-index:1;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;gap:18px;align-items:center;transition:border-color .3s,box-shadow .3s}
   .dg-box:hover{border-color:rgba(124,92,255,.6);box-shadow:0 0 0 4px rgba(124,92,255,.08)}
   .dg-box h5{font-size:21px;margin-bottom:8px}
@@ -165,7 +172,7 @@
   #process .pie-outer{display:flex;justify-content:center}
   #process .pie-zoom{width:800px}
   @media(max-width:1000px){#process .proc-grid{grid-template-columns:1fr}}
-  #process{--c1:#c6f432;--c2:#ff4d9d;--c3:#e9eaee;--c4:#7c5cff;--c5:#22a4de}
+  #process{--c1:var(--accent2);--c2:var(--accent);--c3:var(--accent2);--c4:var(--accent2);--c5:var(--accent)}
   #process .pie{border:10px solid transparent;width:800px;aspect-ratio:1;display:grid;position:relative}
   #process .slice{--ba:1turn / var(--n);--ca:var(--i) * var(--ba) + var(--oa,17deg);--dy:50% * tan(.5 * var(--ba));grid-area:1/1;place-content:center end;padding:.5em;border-radius:50%;position:relative;transform:rotate(calc(var(--ca))) translate(.08em);background:#181a20;clip-path:polygon(50% 50%,100% calc(50% - var(--dy)),100% calc(50% + var(--dy)));outline:1px solid rgba(255,255,255,.06);outline-offset:-1px;transition:.3s;overflow:hidden;display:grid;cursor:pointer}
   #process .slice::after{content:"";position:absolute;width:50%;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.06) 100%);height:25px;right:-1%;top:33%;transform:translateY(-50%) rotate(143.5deg);pointer-events:none}
@@ -173,7 +180,7 @@
   #process .logo-circle .mono-mark{font-family:"Space Grotesk";font-weight:700;font-size:88px;letter-spacing:-.04em;color:var(--text)}#process .logo-circle .mono-mark i{font-style:normal;color:var(--accent)}
   #process .circle-border{position:absolute;top:50%;left:50%;width:262px;height:262px;margin:-131px 0 0 -131px;border-radius:50%;border:4px dashed rgba(198,244,50,.55);animation:spin 20s linear infinite;z-index:7}
   @keyframes spin{to{transform:rotate(360deg)}}
-  #process .icon{font-size:30px;line-height:1;display:inline-block}
+  #process .icon{font-size:30px;line-height:1;display:inline-block;width:auto;height:auto;background:none;color:inherit;border-radius:0}
   #process .slice .icon-box{rotate:calc(-1 * (var(--ca)));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;border-radius:50%;transition:all .5s;z-index:9;color:#fff}
   #process .slice .icon-box .heading{font-family:"Space Grotesk";font-size:16px;line-height:1.2;font-weight:700}
   #process .slice .icon-box .box-text{font-size:11px;line-height:1.35}
@@ -188,7 +195,10 @@
   #process .slice-3 .count-box *{color:var(--c3)} #process .slice-3 .short-icon,#process .slice-3 .icon-box{background:var(--c3)}
   #process .slice-4 .count-box *{color:var(--c4)} #process .slice-4 .short-icon,#process .slice-4 .icon-box{background:var(--c4)}
   #process .slice-5 .count-box *{color:var(--c5)} #process .slice-5 .short-icon,#process .slice-5 .icon-box{background:var(--c5)}
-  #process .slice-1 .icon-box,#process .slice-3 .icon-box{color:#0c0d10}
+  #process .slice-2 .icon-box,#process .slice-5 .icon-box,#process .slice-2 .short-icon,#process .slice-5 .short-icon{color:#0c0d10}
+  #process .slice-1 .short-icon,#process .slice-3 .short-icon,#process .slice-4 .short-icon{color:#fff}
+  #process .icon .ico{width:30px;height:30px;display:block}
+  .card .icon .ico{width:22px;height:22px}
   #process .slice-1 .icon-box{width:480px;height:625px;padding:55px 60px 0 220px;transform:translate(-55%,-25%)}
   #process .slice-1:hover .icon-box{transform:translate(8%,0%)}
   #process .slice-2 .icon-box{width:500px;height:584px;padding:90px 120px 0 166px;transform:translate(0%,-60%)}
@@ -207,16 +217,16 @@
   #process .slice:hover .icon-box .box-text{opacity:1;transition-delay:.4s}
   #process .slice:hover .icon-box .btn{opacity:1;transition-delay:.5s}
   #process .lines{position:absolute;width:270px;height:40px;background-repeat:no-repeat;background-size:100% 100%;transition:transform .35s ease;pointer-events:none}
-  #process .line-1{top:63%;right:-13.5%;rotate:108.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='40' viewBox='0 0 270 40'><path d='M10 30 A400 400 0 0 1 260 30' stroke='%23c6f432' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
-  #process .slice-1:hover~.line-1{width:460px;height:145px;top:53.3%;right:-20%;rotate:106.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='40' viewBox='0 0 480 40'><path d='M10 30 A400 400 0 0 1 470 30' stroke='%23c6f432' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
-  #process .line-2{top:96%;right:32.5%;rotate:179.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='40' viewBox='0 0 270 40'><path d='M10 30 A400 400 0 0 1 260 30' stroke='%23ff4d9d' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
-  #process .slice-2:hover~.line-2{width:464px;height:145px;top:83.5%;right:19.4%;rotate:179deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='40' viewBox='0 0 480 40'><path d='M10 30 A400 400 0 0 1 470 30' stroke='%23ff4d9d' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
-  #process .line-3{top:63%;left:-13.5%;rotate:-108.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='40' viewBox='0 0 270 40'><path d='M10 30 A400 400 0 0 1 260 30' stroke='%23e9eaee' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
-  #process .slice-3:hover~.line-3{width:462px;height:145px;top:54.5%;left:-20%;rotate:-109.2deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='40' viewBox='0 0 480 40'><path d='M10 30 A400 400 0 0 1 470 30' stroke='%23e9eaee' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .line-1{top:63%;right:-13.5%;rotate:108.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='40' viewBox='0 0 270 40'><path d='M10 30 A400 400 0 0 1 260 30' stroke='%237c5cff' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .slice-1:hover~.line-1{width:460px;height:145px;top:53.3%;right:-20%;rotate:106.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='40' viewBox='0 0 480 40'><path d='M10 30 A400 400 0 0 1 470 30' stroke='%237c5cff' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .line-2{top:96%;right:32.5%;rotate:179.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='40' viewBox='0 0 270 40'><path d='M10 30 A400 400 0 0 1 260 30' stroke='%23c6f432' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .slice-2:hover~.line-2{width:464px;height:145px;top:83.5%;right:19.4%;rotate:179deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='40' viewBox='0 0 480 40'><path d='M10 30 A400 400 0 0 1 470 30' stroke='%23c6f432' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .line-3{top:63%;left:-13.5%;rotate:-108.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='40' viewBox='0 0 270 40'><path d='M10 30 A400 400 0 0 1 260 30' stroke='%237c5cff' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .slice-3:hover~.line-3{width:462px;height:145px;top:54.5%;left:-20%;rotate:-109.2deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='40' viewBox='0 0 480 40'><path d='M10 30 A400 400 0 0 1 470 30' stroke='%237c5cff' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
   #process .line-4{top:10%;left:2%;rotate:-38.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='40' viewBox='0 0 270 40'><path d='M10 30 A400 400 0 0 1 260 30' stroke='%237c5cff' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
   #process .slice-4:hover~.line-4{width:461px;height:147px;top:6.9%;left:-5%;rotate:-37deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='40' viewBox='0 0 480 40'><path d='M10 30 A400 400 0 0 1 470 30' stroke='%237c5cff' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
-  #process .line-5{top:7.5%;right:5%;rotate:34.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='40' viewBox='0 0 270 40'><path d='M10 30 A400 400 0 0 1 260 30' stroke='%2322a4de' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
-  #process .slice-5:hover~.line-5{width:460px;height:145px;top:5.9%;right:-3.8%;rotate:35deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='40' viewBox='0 0 480 40'><path d='M10 30 A400 400 0 0 1 470 30' stroke='%2322a4de' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .line-5{top:7.5%;right:5%;rotate:34.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='40' viewBox='0 0 270 40'><path d='M10 30 A400 400 0 0 1 260 30' stroke='%23c6f432' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .slice-5:hover~.line-5{width:460px;height:145px;top:5.9%;right:-3.8%;rotate:35deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='40' viewBox='0 0 480 40'><path d='M10 30 A400 400 0 0 1 470 30' stroke='%23c6f432' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
   #process .hint{text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
   @media(max-width:620px){#process .slice .count-box .count-heading{font-size:21px}#process .slice .count-box .count{font-size:46px}#process .slice .icon-box .heading{font-size:21px}#process .slice .icon-box .box-text{font-size:14px}}
 
@@ -392,37 +402,37 @@
     <h2>What I work with every day</h2>
     <div class="skills">
       <div class="card">
-        <div class="icon">&lt;/&gt;</div>
+        <div class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
         <h3>Frontend</h3>
         <p>Semantic, responsive, cross-browser markup and styling.</p>
         <div class="chips"><i>JavaScript ES6+</i><i>HTML5</i><i>CSS3</i><i>SCSS/SASS</i><i>Bootstrap</i><i>Schema.org</i></div>
       </div>
       <div class="card">
-        <div class="icon">WP</div>
+        <div class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M3.5 8.5l4.8 12.8M8 6.5h3M14 6.5h3M9.5 6.5l4 12 3.5-10.5M12.5 12l-2.6 7.4"/></svg></div>
         <h3>WordPress &amp; CMS</h3>
         <p>Custom plugins, PHP shortcodes and custom builder widgets, AI-assisted.</p>
         <div class="chips"><i>PHP</i><i>WooCommerce</i><i>ACF Pro</i><i>CPT UI</i><i>Gravity Forms</i><i>CF7</i></div>
       </div>
       <div class="card">
-        <div class="icon">▦</div>
+        <div class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
         <h3>Page builders</h3>
         <p>Complex Figma designs rebuilt as modular, pixel-perfect pages.</p>
         <div class="chips"><i>Elementor Pro</i><i>Cornerstone</i><i>Beaver Builder</i><i>Divi</i></div>
       </div>
       <div class="card">
-        <div class="icon">~</div>
+        <div class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2.5-5 5.5-5 8 0s5.5 5 8 0 3-3 4-3"/><circle cx="6" cy="9.2" r="0.6"/></svg></div>
         <h3>Animation</h3>
         <p>Interactive wheels, scroll-triggered timelines and smooth micro-interactions.</p>
         <div class="chips"><i>GSAP</i><i>ScrollTrigger</i><i>CSS Keyframes</i></div>
       </div>
       <div class="card">
-        <div class="icon">⚡</div>
+        <div class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
         <h3>Performance</h3>
         <p>Faster pages and better scores on commercial and e-commerce sites.</p>
         <div class="chips"><i>Core Web Vitals</i><i>Page Speed</i><i>Cross-device testing</i><i>Accessibility</i></div>
       </div>
       <div class="card">
-        <div class="icon">AI</div>
+        <div class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
         <h3>AI &amp; tools</h3>
         <p>AI across the design-to-development workflow, with Claude used most.</p>
         <div class="chips"><i>Claude</i><i>Cursor</i><i>ChatGPT</i><i>Copilot</i><i>Gemini</i><i>Figma</i><i>VS Code</i></div>
@@ -459,32 +469,32 @@
     <div class="sec-head"><div class="eyebrow mono">04 / How I build</div>
     <h2>From Figma file to live site, in five steps.</h2>
     <p>The wheel is a version of the custom Elementor widget I built for Softplay Supplies. Hover a slice to open it.</p>
-    <ol class="steps-list"><li><span style="color:#7c5cff">01</span><div><b>Brief &amp; Figma review</b> · read the design and flag tricky parts early</div></li><li><span style="color:#22a4de">02</span><div><b>Plan the structure</b> · ACF fields, custom post types, templates</div></li><li><span style="color:#c6f432">03</span><div><b>Build</b> · Elementor, Divi, Cornerstone or Beaver Builder</div></li><li><span style="color:#ff4d9d">04</span><div><b>Animate &amp; polish</b> · GSAP motion and pixel checks on every breakpoint</div></li><li><span style="color:#e9eaee">05</span><div><b>Optimise &amp; launch</b> · Core Web Vitals, schema, testing, go live</div></li></ol></div>
+    <ol class="steps-list"><li><span style="color:var(--accent2)">01</span><div><b>Brief &amp; Figma review</b> · read the design and flag tricky parts early</div></li><li><span style="color:var(--accent)">02</span><div><b>Plan the structure</b> · ACF fields, custom post types, templates</div></li><li><span style="color:var(--accent2)">03</span><div><b>Build</b> · Elementor, Divi, Cornerstone or Beaver Builder</div></li><li><span style="color:var(--accent)">04</span><div><b>Animate &amp; polish</b> · GSAP motion and pixel checks on every breakpoint</div></li><li><span style="color:var(--accent2)">05</span><div><b>Optimise &amp; launch</b> · Core Web Vitals, schema, testing, go live</div></li></ol></div>
     <div class="pie-outer"><div class="pie-zoom" id="pieZoom">
       <div class="pie" style="--n:5">
         <div class="slice slice-1" style="--i:0">
-          <div class="icon-box"><span class="icon">🛠️</span><h5 class="heading">Build</h5><p class="box-text">Pages built in Elementor Pro, Divi, Cornerstone or Beaver Builder, with custom PHP widgets where needed.</p><span class="btn">Step 03</span></div>
-          <div class="short-icon"><span class="icon">🛠️</span></div>
+          <div class="icon-box"><span class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span><h5 class="heading">Build</h5><p class="box-text">Pages built in Elementor Pro, Divi, Cornerstone or Beaver Builder, with custom PHP widgets where needed.</p><span class="btn">Step 03</span></div>
+          <div class="short-icon"><span class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></span></div>
           <div class="count-box"><h6 class="count">03</h6><h5 class="count-heading">Build</h5></div>
         </div>
         <div class="slice slice-2" style="--i:1">
-          <div class="icon-box"><span class="icon">✨</span><h5 class="heading">Animate &amp; polish</h5><p class="box-text">GSAP scroll animations, micro-interactions and pixel checks across every breakpoint.</p><span class="btn">Step 04</span></div>
-          <div class="short-icon"><span class="icon">✨</span></div>
+          <div class="icon-box"><span class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5 13.9 12.4 12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg></span><h5 class="heading">Animate &amp; polish</h5><p class="box-text">GSAP scroll animations, micro-interactions and pixel checks across every breakpoint.</p><span class="btn">Step 04</span></div>
+          <div class="short-icon"><span class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5 13.9 12.4 12 18l-1.9-5.6L4.5 10.5l5.6-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg></span></div>
           <div class="count-box"><h6 class="count">04</h6><h5 class="count-heading">Animate &amp; polish</h5></div>
         </div>
         <div class="slice slice-3" style="--i:2">
-          <div class="icon-box"><span class="icon">🚀</span><h5 class="heading">Optimise &amp; launch</h5><p class="box-text">Core Web Vitals tuning, schema, cross-browser testing, then go live.</p><span class="btn">Step 05</span></div>
-          <div class="short-icon"><span class="icon">🚀</span></div>
+          <div class="icon-box"><span class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span><h5 class="heading">Optimise &amp; launch</h5><p class="box-text">Core Web Vitals tuning, schema, cross-browser testing, then go live.</p><span class="btn">Step 05</span></div>
+          <div class="short-icon"><span class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span></div>
           <div class="count-box"><h6 class="count">05</h6><h5 class="count-heading">Optimise &amp; launch</h5></div>
         </div>
         <div class="slice slice-4" style="--i:3">
-          <div class="icon-box"><span class="icon">📐</span><h5 class="heading">Brief &amp; Figma review</h5><p class="box-text">Read the design, the brand and the goals, and flag anything tricky early.</p><span class="btn">Step 01</span></div>
-          <div class="short-icon"><span class="icon">📐</span></div>
+          <div class="icon-box"><span class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span><h5 class="heading">Brief &amp; Figma review</h5><p class="box-text">Read the design, the brand and the goals, and flag anything tricky early.</p><span class="btn">Step 01</span></div>
+          <div class="short-icon"><span class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span></div>
           <div class="count-box"><h6 class="count">01</h6><h5 class="count-heading">Brief &amp; Figma review</h5></div>
         </div>
         <div class="slice slice-5" style="--i:4">
-          <div class="icon-box"><span class="icon">🧩</span><h5 class="heading">Plan the structure</h5><p class="box-text">Map content into ACF fields, custom post types and reusable templates.</p><span class="btn">Step 02</span></div>
-          <div class="short-icon"><span class="icon">🧩</span></div>
+          <div class="icon-box"><span class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><h5 class="heading">Plan the structure</h5><p class="box-text">Map content into ACF fields, custom post types and reusable templates.</p><span class="btn">Step 02</span></div>
+          <div class="short-icon"><span class="icon"><svg class="ico" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span></div>
           <div class="count-box"><h6 class="count">02</h6><h5 class="count-heading">Plan the structure</h5></div>
         </div>
         <div class="lines line-1"></div><div class="lines line-2"></div><div class="lines line-3"></div><div class="lines line-4"></div><div class="lines line-5"></div>
@@ -642,7 +652,7 @@
 
   /* ---------- diagram connectors ---------- */
   var dg=$('#dg'), svg=$('#dgLines'), center=$('#dgCenter'), NS='http://www.w3.org/2000/svg', drawn=false;
-  function rel(el){var a=el.getBoundingClientRect(),b=dg.getBoundingClientRect();return {l:a.left-b.left,t:a.top-b.top,r:a.right-b.left,b:a.bottom-b.top,cx:a.left-b.left+a.width/2,cy:a.top-b.top+a.height/2}}
+  function rel(el){var a=el.getBoundingClientRect(),b=dg.getBoundingClientRect();var R=Math.round;return {l:R(a.left-b.left),t:R(a.top-b.top),r:R(a.right-b.left),b:R(a.bottom-b.top),cx:R(a.left-b.left+a.width/2),cy:R(a.top-b.top+a.height/2)}}
   function drawLines(){
     $$('path,circle',svg).forEach(function(n){n.remove()});
     var c=rel(center), boxes=$$('[data-dg]',dg), ds=[], mobile=window.innerWidth<=860;
@@ -661,7 +671,7 @@
       var b=document.createElementNS(NS,'path');b.setAttribute('d',d);b.setAttribute('class','base');svg.appendChild(b);
       var f=document.createElementNS(NS,'path');f.setAttribute('d',d);f.setAttribute('class','flow');svg.appendChild(f);
       var len=b.getTotalLength(); b.style.strokeDasharray=len; b.style.strokeDashoffset=drawn?0:len; f.style.opacity=drawn?1:0;
-      var end=b.getPointAtLength(len),k=document.createElementNS(NS,'circle');k.setAttribute('cx',end.x);k.setAttribute('cy',end.y);k.setAttribute('r',4);k.setAttribute('class','knot');k.style.opacity=drawn?1:0;svg.appendChild(k);
+      [[b.getPointAtLength(0),'knot k2'],[b.getPointAtLength(len),'knot']].forEach(function(q){var k=document.createElementNS(NS,'circle');k.setAttribute('cx',q[0].x);k.setAttribute('cy',q[0].y);k.setAttribute('r',4.5);k.setAttribute('class',q[1]);k.style.opacity=drawn?1:0;svg.appendChild(k);});
     });
     if(!hasG||reduce){drawn=true;$$('.base',svg).forEach(function(p){p.style.strokeDashoffset=0});$$('.flow,.knot',svg).forEach(function(p){p.style.opacity=1});}
   }
