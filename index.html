@@ -236,22 +236,26 @@
 
   /* ===== PROCESS WHEEL ===== */
   #process{overflow:hidden}
-  #process .proc-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:center}
-  #process .proc-grid .sec-head{margin:0}
-  #process .steps-list{list-style:none;margin-top:8px;display:grid;gap:10px;counter-reset:s}
-  #process .steps-list li{display:flex;gap:14px;align-items:baseline;color:var(--muted);font-size:15px}
+  #process .proc-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vh,40px);justify-items:center}
+  #process .proc-grid .sec-head{margin:0 auto;text-align:center;max-width:760px}
+  #process .proc-grid .sec-head p{margin:0 auto}
+  #process .pie-outer{width:100%}
+  #process .steps-list{list-style:none;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+  #process .steps-list li{display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:14px;line-height:1.5;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px}
+  #process .steps-list b{display:block;margin-bottom:2px}
+  @media(max-width:1000px){#process .steps-list{grid-template-columns:repeat(2,minmax(0,1fr))}#process .steps-list li:last-child{grid-column:1/-1}}
+  @media(max-width:560px){#process .steps-list{grid-template-columns:1fr}#process .steps-list li{flex-direction:row;gap:14px;padding:14px 16px}}
   #process .steps-list b{color:var(--text);font-weight:600}
   #process .steps-list span{font-family:"JetBrains Mono";font-size:12px;min-width:22px}
   #process .pie-outer{display:flex;justify-content:center}
   #process .pie-zoom{width:800px}
-  @media(max-width:1000px){#process .proc-grid{grid-template-columns:1fr}}
   #process{--c1:var(--accent2);--c2:var(--accent);--c3:var(--accent2);--c4:var(--accent2);--c5:var(--accent)}
   #process .pie{border:10px solid transparent;width:800px;aspect-ratio:1;display:grid;position:relative}
   #process .slice{--ba:1turn / var(--n);--ca:var(--i) * var(--ba) + var(--oa,17deg);--dy:50% * tan(.5 * var(--ba));grid-area:1/1;place-content:center end;padding:.5em;border-radius:50%;position:relative;transform:rotate(calc(var(--ca))) translate(.08em);background:#181a20;clip-path:polygon(50% 50%,100% calc(50% - var(--dy)),100% calc(50% + var(--dy)));outline:1px solid rgba(255,255,255,.06);outline-offset:-1px;transition:.3s;overflow:hidden;display:grid;cursor:pointer}
   #process .slice::after{content:"";position:absolute;width:50%;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.06) 100%);height:25px;right:-1%;top:33%;transform:translateY(-50%) rotate(143.5deg);pointer-events:none}
   #process .logo-circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:240px;height:240px;border-radius:50%;background:var(--bg2);display:flex;justify-content:center;align-items:center;z-index:8;overflow:hidden;border:4px solid var(--bg)}
   #process .logo-circle .mono-mark{font-family:"Space Grotesk";font-weight:700;font-size:88px;letter-spacing:-.04em;color:var(--text)}#process .logo-circle .mono-mark i{font-style:normal;color:var(--accent)}
-  #process .circle-border{position:absolute;top:50%;left:50%;width:262px;height:262px;margin:-131px 0 0 -131px;border-radius:50%;border:4px dashed rgba(198,244,50,.55);animation:spin 20s linear infinite;z-index:7}
+  #process .circle-border{position:absolute;top:50%;left:50%;width:262px;height:262px;margin:-131px 0 0 -131px;border-radius:50%;border:4px dashed rgba(198,244,50,.55);animation:spin 9s linear infinite;z-index:7}
   @keyframes spin{to{transform:rotate(360deg)}}
   #process .icon{font-size:30px;line-height:1;display:inline-block;width:auto;height:auto;background:none;color:inherit;border-radius:0}
   #process .slice .icon-box{rotate:calc(-1 * (var(--ca)));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;border-radius:50%;transition:all .5s;z-index:9;color:#fff}
@@ -568,8 +572,7 @@
   <div class="wrap proc-grid">
     <div class="sec-head"><div class="eyebrow mono">04 / How I build</div>
     <h2>From Figma file to live site, in five steps.</h2>
-    <p>The wheel is a version of the custom Elementor widget I built for Softplay Supplies. Hover a slice to open it.</p>
-    <ol class="steps-list"><li><span style="color:var(--accent2)">01</span><div><b>Brief &amp; Figma review</b> · read the design and flag tricky parts early</div></li><li><span style="color:var(--accent)">02</span><div><b>Plan the structure</b> · ACF fields, custom post types, templates</div></li><li><span style="color:var(--accent2)">03</span><div><b>Build</b> · Elementor, Divi, Cornerstone or Beaver Builder</div></li><li><span style="color:var(--accent)">04</span><div><b>Animate &amp; polish</b> · GSAP motion and pixel checks on every breakpoint</div></li><li><span style="color:var(--accent2)">05</span><div><b>Optimise &amp; launch</b> · Core Web Vitals, schema, testing, go live</div></li></ol></div>
+    <p>The wheel is a version of the custom Elementor widget I built for Softplay Supplies. Hover a slice to open it.</p></div>
     <div class="pie-outer"><div class="pie-zoom" id="pieZoom">
       <div class="pie" style="--n:5">
         <div class="slice slice-1" style="--i:0">
@@ -602,6 +605,7 @@
         <div class="circle-border"></div>
       </div>
   </div></div>
+<ol class="steps-list"><li><span style="color:var(--accent2)">01</span><div><b>Brief &amp; Figma review</b>read the design and flag tricky parts early</div></li><li><span style="color:var(--accent)">02</span><div><b>Plan the structure</b>ACF fields, custom post types, templates</div></li><li><span style="color:var(--accent2)">03</span><div><b>Build</b>Elementor, Divi, Cornerstone or Beaver Builder</div></li><li><span style="color:var(--accent)">04</span><div><b>Animate &amp; polish</b>GSAP motion and pixel checks on every breakpoint</div></li><li><span style="color:var(--accent2)">05</span><div><b>Optimise &amp; launch</b>Core Web Vitals, schema, testing, go live</div></li></ol>
 </div>
 </section>
 
@@ -929,8 +933,8 @@
 
   /* fit process wheel to screen */
   (function(){var z=document.getElementById('pieZoom');if(!z)return;
-    function fit(){var w=window.innerWidth,h=window.innerHeight,col=w>1000?Math.min(560,w*0.46):w-48;
-      var size=Math.max(260,Math.min(col,h-120));z.style.zoom=(size/800).toFixed(3);}
+    function fit(){var w=document.documentElement.clientWidth,h=window.innerHeight,pad=w<=640?32:64;
+      var size=Math.max(260,Math.min(h*0.8,w-pad,900));z.style.zoom=(size/800).toFixed(3);}
     fit();window.addEventListener('resize',fit);})();
   /* ===== projects slider ===== */
   (function(){
@@ -1024,7 +1028,8 @@
     .to('#process .count-box',{opacity:1,scale:1,duration:.6,ease:'back.out(1.7)',stagger:.2},'-=0.5')
     .to('#process .count',{scale:1.2,duration:.2,stagger:.2},'-=0.8')
     .to('#process .count',{scale:1,duration:.2,stagger:.2},'-=0.4')
-    .to('#process .lines',{opacity:1,duration:1},'-=0.6');
+    .to('#process .lines',{opacity:1,duration:1},'-=0.6')
+    .timeScale(1.8);
 
   /* work */
   gsap.from('.pj-filters .pj-f',{y:16,opacity:0,duration:.5,stagger:.05,ease:'power2.out',scrollTrigger:{trigger:'#pjFilters',start:'top 90%'}});
