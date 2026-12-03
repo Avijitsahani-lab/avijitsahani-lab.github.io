@@ -37,7 +37,7 @@
   @media(max-width:760px){nav ul{display:none}}
 
   /* hero */
-  .hero{min-height:100vh;display:flex;align-items:center;padding-top:64px;position:relative}
+  .hero{min-height:100vh;display:flex;align-items:center;padding-top:64px;position:relative;overflow:hidden}
   .hero::before{content:"";position:absolute;width:620px;height:620px;right:-160px;top:12%;background:radial-gradient(circle,rgba(124,92,255,.35),transparent 65%);filter:blur(30px);pointer-events:none}
   .tag{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);border:1px solid var(--line);padding:6px 14px;border-radius:999px;margin-bottom:28px}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
@@ -110,6 +110,172 @@
   footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:13px}
   footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
+
+  /* ===== shared section head ===== */
+  .sec-head{margin-bottom:56px}
+  .sec-head p{color:var(--muted);max-width:620px;font-size:17px;margin-top:-28px}
+
+  /* ===== WHAT I BRING (diagram) ===== */
+  #bring .diagram{display:flex;flex-direction:column;align-items:center;position:relative;width:100%}
+  #bring .box-wrapper{position:relative;max-width:440px;min-height:200px;aspect-ratio:2/1;width:100%}
+  #bring .box{position:relative;background:var(--bg2);border-radius:20px;padding:36px 150px 36px 30px;width:100%;height:100%;border:1px solid var(--line);z-index:1}
+  #bring .box h5{font-family:"Space Grotesk";font-size:23px;margin-bottom:12px;font-weight:700}
+  #bring .box p{font-size:16px;color:var(--muted)}
+  #bring .top-box::after{content:"";position:absolute;bottom:-60px;left:50%;transform:translateX(-50%);width:2px;height:60px;background:var(--line)}
+  #bring .middle-row{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:60px;gap:20px}
+  #bring .left-line,#bring .right-line{position:absolute;top:50%;width:60%;height:2px;background:var(--line);z-index:0}
+  #bring .left-line{left:100%} #bring .right-line{right:100%}
+  #bring .center-node{background:var(--accent);color:#0c0d10;padding:18px 40px;border-radius:50px;font-weight:700;font-family:"Space Grotesk";position:relative;z-index:10;text-align:center;font-size:20px;white-space:nowrap;box-shadow:0 0 40px rgba(198,244,50,.25)}
+  #bring .hover-image{position:absolute;right:26px;top:50%;transform:translateY(-50%);width:96px;height:96px;display:grid;place-items:center;border-radius:24px;background:rgba(124,92,255,.12);color:var(--accent2)}
+  #bring .hover-image svg{width:52px;height:52px;transition:.9s ease-in-out}
+  #bring .box:hover .hover-image svg{transform:rotate(45deg)}
+  #bring .diagram svg.frame{position:absolute;top:0;left:0;width:100%;height:100%;z-index:2;pointer-events:none;border-radius:20px}
+  #bring .border-path{fill:none;stroke:url(#bgrad);stroke-width:3.5;stroke-dasharray:900;stroke-dashoffset:900;animation:drawBorder 10s ease-out infinite}
+  @keyframes drawBorder{0%{stroke-dashoffset:800;opacity:1}50%{stroke-dashoffset:0;opacity:1}75%{stroke-dashoffset:0;opacity:1}85%{stroke-dashoffset:0;opacity:0}100%{stroke-dashoffset:800;opacity:0}}
+  #bring .vertical-line-animated{width:3px;height:60px;background:linear-gradient(to bottom,var(--accent2),var(--accent));position:absolute;bottom:-60px;left:0;right:0;margin:auto;z-index:1;transform-origin:top;transform:scaleY(0);opacity:0;animation:growLine 10s ease-out infinite}
+  @keyframes growLine{0%,34%{transform:scaleY(0);opacity:0}35%{opacity:1}70%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+  #bring .h-line{height:3px;width:60%;position:absolute;top:50%;z-index:1;opacity:0;transform:scaleX(0);animation:growLineX 10s ease-out infinite}
+  #bring .h-line.l{left:100%;background:linear-gradient(to right,var(--accent2),var(--accent));transform-origin:left}
+  #bring .h-line.r{right:100%;background:linear-gradient(to left,var(--accent2),var(--accent));transform-origin:right}
+  @keyframes growLineX{0%,34%{transform:scaleX(0);opacity:0}35%{opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+  #bring .respon-verticle,#bring .responsive-btn{display:none}
+  @media(max-width:1140px){#bring .left-line,#bring .right-line,#bring .h-line{width:30%}#bring .box-wrapper{max-width:360px}#bring .box{padding:28px 120px 28px 24px}#bring .hover-image{width:76px;height:76px}#bring .hover-image svg{width:40px;height:40px}}
+  @media(max-width:900px){
+    #bring .middle-row{flex-direction:column;gap:60px;margin-top:60px}
+    #bring .box-wrapper{max-width:100%;aspect-ratio:auto;min-height:0}
+    #bring .left-line,#bring .right-line,#bring .h-line{display:none}
+    #bring .center-node{display:none}
+    #bring .responsive-btn{display:block;order:-1}
+    #bring .respon-verticle{display:block;width:3px;height:60px;position:absolute;bottom:-60px;left:0;right:0;margin:auto;background:linear-gradient(to bottom,var(--accent2),var(--accent));transform-origin:top;animation:growLine 10s ease-out infinite}
+    #bring .box{padding:24px 110px 24px 22px}
+  }
+
+  /* ===== PROCESS WHEEL ===== */
+  #process{overflow:hidden}
+  #process .pie-outer{display:flex;justify-content:center;padding:40px 0}
+  #process .pie-zoom{width:800px}
+  #process{--c1:#c6f432;--c2:#ff4d9d;--c3:#e9eaee;--c4:#7c5cff;--c5:#22a4de}
+  #process .pie{border:10px solid transparent;width:800px;aspect-ratio:1;display:grid;position:relative}
+  #process .slice{--ba:1turn / var(--n);--ca:var(--i) * var(--ba) + var(--oa,17deg);--dy:50% * tan(.5 * var(--ba));grid-area:1/1;place-content:center end;padding:.5em;border-radius:50%;position:relative;transform:rotate(calc(var(--ca))) translate(.08em);background:#181a20;clip-path:polygon(50% 50%,100% calc(50% - var(--dy)),100% calc(50% + var(--dy)));outline:1px solid rgba(255,255,255,.06);outline-offset:-1px;transition:.3s;overflow:hidden;display:grid;cursor:pointer}
+  #process .slice::after{content:"";position:absolute;width:50%;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.06) 100%);height:25px;right:-1%;top:33%;transform:translateY(-50%) rotate(143.5deg);pointer-events:none}
+  #process .logo-circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:240px;height:240px;border-radius:50%;background:var(--bg2);display:flex;justify-content:center;align-items:center;z-index:8;overflow:hidden;border:4px solid var(--bg)}
+  #process .logo-circle img{width:100%;height:100%;object-fit:cover}
+  #process .circle-border{position:absolute;top:50%;left:50%;width:262px;height:262px;margin:-131px 0 0 -131px;border-radius:50%;border:4px dashed rgba(198,244,50,.55);animation:spin 20s linear infinite;z-index:7}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #process .icon{font-size:30px;line-height:1;display:inline-block}
+  #process .slice .icon-box{rotate:calc(-1 * (var(--ca)));display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;border-radius:50%;transition:all .5s;z-index:9;color:#fff}
+  #process .slice .icon-box .heading{font-family:"Space Grotesk";font-size:16px;line-height:1.2;font-weight:700}
+  #process .slice .icon-box .box-text{font-size:11px;line-height:1.35}
+  #process .slice .icon-box .btn{font-size:10px;text-transform:uppercase;padding:5px 10px;background:#0c0d10;color:#fff;border-radius:99px;margin-top:5px;font-weight:600}
+  #process .slice .count-box{position:absolute;width:150px;height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;top:41%;right:4%;z-index:8;rotate:calc(-1 * (var(--ca)))}
+  #process .slice .count-box .count{font-family:"Space Grotesk";font-size:38px;line-height:1.1;font-weight:700}
+  #process .slice .count-box .count-heading{font-size:16px;font-weight:500;text-align:center;line-height:1.25}
+  #process .slice .short-icon{position:absolute;width:400px;height:400px;border-radius:50%;display:flex;justify-content:flex-end;align-items:center;padding-right:15px;z-index:1;transition:.5s ease-in-out;top:24.9%;right:0;transform:translate(-50%,-1%)}
+  #process .slice .short-icon .icon{rotate:calc(-1 * (var(--ca)))}
+  #process .slice-1 .count-box *{color:var(--c1)} #process .slice-1 .short-icon,#process .slice-1 .icon-box{background:var(--c1)}
+  #process .slice-2 .count-box *{color:var(--c2)} #process .slice-2 .short-icon,#process .slice-2 .icon-box{background:var(--c2)}
+  #process .slice-3 .count-box *{color:var(--c3)} #process .slice-3 .short-icon,#process .slice-3 .icon-box{background:var(--c3)}
+  #process .slice-4 .count-box *{color:var(--c4)} #process .slice-4 .short-icon,#process .slice-4 .icon-box{background:var(--c4)}
+  #process .slice-5 .count-box *{color:var(--c5)} #process .slice-5 .short-icon,#process .slice-5 .icon-box{background:var(--c5)}
+  #process .slice-1 .icon-box,#process .slice-3 .icon-box{color:#0c0d10}
+  #process .slice-1 .icon-box{width:480px;height:625px;padding:55px 60px 0 220px;transform:translate(-55%,-25%)}
+  #process .slice-1:hover .icon-box{transform:translate(8%,0%)}
+  #process .slice-2 .icon-box{width:500px;height:584px;padding:90px 120px 0 166px;transform:translate(0%,-60%)}
+  #process .slice-2:hover .icon-box{transform:translate(0%,15%)}
+  #process .slice-3 .icon-box{width:415px;height:630px;padding:90px 150px 0 80px;transform:translate(60%,-25%)}
+  #process .slice-3:hover .icon-box{transform:translate(-6%,-4%)}
+  #process .slice-4 .icon-box{width:500px;height:536px;padding:0 135px 0 160px;transform:translate(35%,45%)}
+  #process .slice-4:hover .icon-box{transform:translate(-13%,-18%)}
+  #process .slice-5 .icon-box{width:470px;height:509px;padding:0 120px 0 120px;transform:translate(-40%,50%)}
+  #process .slice-5:hover .icon-box{transform:translate(15%,-20%)}
+  #process .slice:hover .short-icon{transform:translate(-100%,0%)}
+  #process .icon-box .icon,#process .icon-box .heading,#process .icon-box .box-text,#process .icon-box .btn{opacity:0;transition:opacity .5s ease}
+  #process .icon-box .icon{transform:rotate(90deg);transition:.5s ease-in-out}
+  #process .slice:hover .icon-box .icon{opacity:1;transition-delay:.2s;transform:rotate(0);padding-bottom:5px}
+  #process .slice:hover .icon-box .heading{opacity:1;transition-delay:.3s}
+  #process .slice:hover .icon-box .box-text{opacity:1;transition-delay:.4s}
+  #process .slice:hover .icon-box .btn{opacity:1;transition-delay:.5s}
+  #process .lines{position:absolute;width:270px;height:40px;background-repeat:no-repeat;background-size:100% 100%;transition:transform .35s ease;pointer-events:none}
+  #process .line-1{top:63%;right:-13.5%;rotate:108.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='40' viewBox='0 0 270 40'><path d='M10 30 A400 400 0 0 1 260 30' stroke='%23c6f432' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .slice-1:hover~.line-1{width:460px;height:145px;top:53.3%;right:-20%;rotate:106.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='40' viewBox='0 0 480 40'><path d='M10 30 A400 400 0 0 1 470 30' stroke='%23c6f432' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .line-2{top:96%;right:32.5%;rotate:179.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='40' viewBox='0 0 270 40'><path d='M10 30 A400 400 0 0 1 260 30' stroke='%23ff4d9d' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .slice-2:hover~.line-2{width:464px;height:145px;top:83.5%;right:19.4%;rotate:179deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='40' viewBox='0 0 480 40'><path d='M10 30 A400 400 0 0 1 470 30' stroke='%23ff4d9d' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .line-3{top:63%;left:-13.5%;rotate:-108.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='40' viewBox='0 0 270 40'><path d='M10 30 A400 400 0 0 1 260 30' stroke='%23e9eaee' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .slice-3:hover~.line-3{width:462px;height:145px;top:54.5%;left:-20%;rotate:-109.2deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='40' viewBox='0 0 480 40'><path d='M10 30 A400 400 0 0 1 470 30' stroke='%23e9eaee' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .line-4{top:10%;left:2%;rotate:-38.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='40' viewBox='0 0 270 40'><path d='M10 30 A400 400 0 0 1 260 30' stroke='%237c5cff' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .slice-4:hover~.line-4{width:461px;height:147px;top:6.9%;left:-5%;rotate:-37deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='40' viewBox='0 0 480 40'><path d='M10 30 A400 400 0 0 1 470 30' stroke='%237c5cff' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .line-5{top:7.5%;right:5%;rotate:34.5deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='270' height='40' viewBox='0 0 270 40'><path d='M10 30 A400 400 0 0 1 260 30' stroke='%2322a4de' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .slice-5:hover~.line-5{width:460px;height:145px;top:5.9%;right:-3.8%;rotate:35deg;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='40' viewBox='0 0 480 40'><path d='M10 30 A400 400 0 0 1 470 30' stroke='%2322a4de' stroke-width='20' fill='none' stroke-linecap='round'/></svg>")}
+  #process .hint{text-align:center;color:var(--muted);font-size:13px;margin-top:8px}
+  @media(max-width:860px){#process .pie-zoom{zoom:.85}}
+  @media(max-width:740px){#process .pie-zoom{zoom:.7}}
+  @media(max-width:620px){#process .pie-zoom{zoom:.55}#process .slice .count-box .count-heading{font-size:21px}#process .slice .count-box .count{font-size:46px}#process .slice .icon-box .heading{font-size:21px}#process .slice .icon-box .box-text{font-size:14px}}
+  @media(max-width:500px){#process .pie-zoom{zoom:.45}}
+  @media(max-width:400px){#process .pie-zoom{zoom:.4}}
+
+  /* ===== PROJECTS SLIDER ===== */
+  #work{padding-bottom:60px}
+  .ss-outer{width:100%;position:relative}
+  .ss-inner{display:flex;align-items:center;position:relative;min-height:clamp(300px,45vw,560px)}
+  .ss-nav{position:relative;padding-left:clamp(20px,3vw,44px);flex:0 0 420px;display:flex;flex-direction:column;z-index:2}
+  .ss-nav::before{content:'';position:absolute;left:0;top:0;bottom:0;width:8px;background:var(--line);border-radius:20px}
+  .ss-indicator,.ss-ring{position:absolute;left:0;width:8px;height:56px;border-radius:20px;transition:top .4s cubic-bezier(.4,0,.2,1)}
+  .ss-indicator{background:var(--accent);z-index:1}
+  .ss-ring{overflow:hidden;z-index:2;pointer-events:none}
+  .ss-fill{position:absolute;left:0;bottom:0;width:100%;background:rgba(12,13,16,.45);height:0%}
+  .ss-item{padding:clamp(10px,1.2vw,16px) 0;cursor:pointer}
+  .ss-number{font-family:"JetBrains Mono";font-size:14px;color:#4a4f5c;margin-bottom:4px;transition:color .3s}
+  .ss-item.active .ss-number{color:var(--accent)}
+  .ss-name{font-family:"Space Grotesk";font-size:24px;font-weight:700;line-height:1.3;color:#6b7180;transition:color .3s}
+  .ss-item.active .ss-name,.ss-item:hover .ss-name{color:var(--text)}
+  .ss-desc-wrapper{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s ease}
+  .ss-item.active .ss-desc-wrapper{grid-template-rows:1fr}
+  .ss-desc-inner{overflow:hidden}
+  .ss-desc{font-size:15px;color:var(--muted);line-height:1.65;padding-top:6px;max-width:520px}
+  .ss-designation{font-size:13px;font-family:"JetBrains Mono";color:var(--accent2);padding-top:8px}
+  .ss-designation a{color:var(--accent);margin-left:10px}
+  .ss-image-area{flex:1;display:flex;align-items:center;justify-content:flex-end;position:relative;align-self:stretch}
+  .ss-image-wrapper{position:relative;width:clamp(280px,42vw,600px);aspect-ratio:4/3;flex-shrink:0;transition:transform .55s cubic-bezier(.34,1.2,.64,1);z-index:3}
+  .ss-image-wrapper.r0{transform:rotate(-5deg)}.ss-image-wrapper.r1{transform:rotate(-2.5deg)}.ss-image-wrapper.r2{transform:rotate(0)}.ss-image-wrapper.r3{transform:rotate(3deg)}.ss-image-wrapper.r4{transform:rotate(6deg)}
+  .ss-image-card{position:absolute;inset:0;border-radius:20px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+  .ss-image-card::after{content:'';position:absolute;inset:0;border-radius:20px;border:2px solid rgba(255,255,255,.12);z-index:3;pointer-events:none}
+  .ss-slide{position:absolute;inset:-12%;opacity:0;transition:opacity .45s ease,transform .55s cubic-bezier(.34,1.2,.64,1)}
+  .ss-slide.active{opacity:1}
+  .r0 .ss-slide{transform:rotate(5deg) scale(1.1)}.r1 .ss-slide{transform:rotate(2.5deg) scale(1.05)}.r2 .ss-slide{transform:rotate(0) scale(1)}.r3 .ss-slide{transform:rotate(-3deg) scale(1.05)}.r4 .ss-slide{transform:rotate(-6deg) scale(1.1)}
+  .ss-slide .ph{position:absolute;inset:12%;display:grid;place-items:center;font-family:"Space Grotesk";font-size:28px;font-weight:700;color:#3a3f4b;text-align:center;padding:20px}
+  .ss-slide img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .ss-ghost{position:absolute;right:0;top:50%;width:clamp(280px,42vw,600px);aspect-ratio:4/3;border-radius:20px;border:1.5px dashed rgba(198,244,50,.4);pointer-events:none;z-index:2;transform:translateY(-50%) rotate(-5deg);transition:transform .55s cubic-bezier(.34,1.2,.64,1)}
+  @media(max-width:900px){.ss-inner{flex-direction:column;align-items:stretch;gap:40px}.ss-nav{flex:unset;width:100%;order:2}.ss-image-area{justify-content:center;order:1}.ss-image-wrapper{width:min(92%,480px)}.ss-ghost{display:none}.ss-name{font-size:20px}}
+  .more-work{margin-top:70px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .more-work a,.more-work div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:14px;color:var(--muted);transition:border-color .2s}
+  .more-work a:hover{border-color:var(--accent)}
+  .more-work b{display:block;color:var(--text);font-family:"Space Grotesk";font-size:17px;margin-bottom:4px}
+  @media(max-width:900px){.more-work{grid-template-columns:1fr 1fr}}
+
+  /* ===== EXPERIENCE TIMELINE ===== */
+  .tl{position:relative;padding:40px 0}
+  .tl .pl{position:absolute;top:50%;left:0;right:0;height:2px;transform:translateY(-50%);background:var(--line)}
+  .tl .pf{position:absolute;top:0;left:0;height:100%;width:0%;background:var(--accent);box-shadow:0 0 12px rgba(198,244,50,.6)}
+  .tl .steps{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+  .tl .step{flex:1;display:grid;grid-template-rows:190px 24px 190px;justify-items:center;text-align:center;padding:0 10px}
+  .tl .step-circle{grid-row:2;width:24px;height:24px;border-radius:50%;background:#2a2d36;border:4px solid var(--bg);z-index:3}
+  .tl .step-content{max-width:270px}
+  .tl .step-bottom .step-content{grid-row:3;align-self:start;padding-top:18px}
+  .tl .step-top .step-content{grid-row:1;align-self:end;padding-bottom:18px}
+  .tl .step-label{font-family:"Space Grotesk";font-size:20px;font-weight:700;opacity:0;margin-bottom:8px}
+  .tl .step-label small{display:block;font-family:"JetBrains Mono";font-size:12px;font-weight:400;color:var(--accent);margin-bottom:4px}
+  .tl .step-description{font-size:14px;color:var(--muted);opacity:0;line-height:1.5}
+  .tl .step-description b{color:var(--text);font-weight:600;display:block;margin-bottom:4px}
+  @media(max-width:860px){
+    .tl{padding:0 0 0 40px}
+    .tl .pl{left:11px;top:0;bottom:0;width:2px;height:100%;transform:none}
+    .tl .pf{width:100%;height:0%}
+    .tl .steps{flex-direction:column;gap:44px;align-items:stretch}
+    .tl .step{display:block;position:relative;text-align:left;padding:0}
+    .tl .step-circle{position:absolute;left:-40px;top:2px}
+    .tl .step .step-content{padding:0;max-width:none}
+  }
+
   .reveal{opacity:0;transform:translateY(30px)}
   @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none}}
 </style>
@@ -122,6 +288,7 @@
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
+      <li><a href="#process">Process</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#experience">Experience</a></li>
     </ul>
@@ -216,120 +383,172 @@
   </div>
 </section>
 
+
+
+
+
+<section id="bring">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow mono">03 / What I bring</div>
+    <h2 class="reveal">Three things every site I build gets.</h2></div>
+    <div class="diagram">
+      <div class="center-node responsive-btn">Your Website</div>
+      <div class="box-wrapper">
+        <div class="box top-box">
+          <h5>Pixel-perfect builds</h5>
+          <p>Figma designs rebuilt in WordPress, matched to the pixel on every screen.</p>
+          <div class="hover-image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        </div>
+        <div class="vertical-line-animated"></div>
+        <svg class="frame" viewBox="0 0 480 240" preserveAspectRatio="none"><defs><linearGradient id="bgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7c5cff"/><stop offset="100%" stop-color="#c6f432"/></linearGradient></defs><path class="border-path" d="M 240 0 L 20 0 Q 0 0 0 20 L 0 220 Q 0 240 20 240 L 240 240"/><path class="border-path" d="M 240 0 L 460 0 Q 480 0 480 20 L 480 220 Q 480 240 460 240 L 240 240"/></svg>
+      </div>
+      <div class="middle-row">
+        <div class="box-wrapper">
+          <div class="box"><div class="left-line"></div>
+            <h5>Custom functionality</h5>
+            <p>Plugins, widgets, filters and shortcodes when a builder isn't enough.</p>
+            <div class="hover-image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+          </div>
+          <div class="h-line l"></div><div class="respon-verticle"></div>
+          <svg class="frame" viewBox="0 0 480 240" preserveAspectRatio="none"><path class="border-path" d="M 0 120 L 0 20 Q 0 0 20 0 L 460 0 Q 480 0 480 20 L 480 120"/><path class="border-path" d="M 0 120 L 0 220 Q 0 240 20 240 L 460 240 Q 480 240 480 220 L 480 120"/></svg>
+        </div>
+        <div class="center-node">Your Website</div>
+        <div class="box-wrapper">
+          <div class="box"><div class="right-line"></div>
+            <h5>Speed &amp; SEO</h5>
+            <p>Strong Core Web Vitals, clean markup and schema, so the site ranks and converts.</p>
+            <div class="hover-image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          </div>
+          <div class="h-line r"></div>
+          <svg class="frame" viewBox="0 0 480 240" preserveAspectRatio="none"><path class="border-path" d="M 480 120 L 480 20 Q 480 0 460 0 L 20 0 Q 0 0 0 20 L 0 120"/><path class="border-path" d="M 480 120 L 480 220 Q 480 240 460 240 L 20 240 Q 0 240 0 220 L 0 120"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow mono">04 / How I build</div>
+    <h2 class="reveal">From Figma file to live site, in five steps.</h2>
+    <p class="reveal">This wheel is a version of the custom Elementor widget I built for Softplay Supplies. Hover a slice to open it.</p></div>
+  </div>
+  <div class="pie-outer"><div class="pie-zoom">
+      <div class="pie" style="--n:5">
+        <div class="slice slice-1" style="--i:0">
+          <div class="icon-box"><span class="icon">🛠️</span><h5 class="heading">Build</h5><p class="box-text">Pages built in Elementor Pro, Divi, Cornerstone or Beaver Builder, with custom PHP widgets where needed.</p><span class="btn">Step 03</span></div>
+          <div class="short-icon"><span class="icon">🛠️</span></div>
+          <div class="count-box"><h6 class="count">03</h6><h5 class="count-heading">Build</h5></div>
+        </div>
+        <div class="slice slice-2" style="--i:1">
+          <div class="icon-box"><span class="icon">✨</span><h5 class="heading">Animate &amp; polish</h5><p class="box-text">GSAP scroll animations, micro-interactions and pixel checks across every breakpoint.</p><span class="btn">Step 04</span></div>
+          <div class="short-icon"><span class="icon">✨</span></div>
+          <div class="count-box"><h6 class="count">04</h6><h5 class="count-heading">Animate &amp; polish</h5></div>
+        </div>
+        <div class="slice slice-3" style="--i:2">
+          <div class="icon-box"><span class="icon">🚀</span><h5 class="heading">Optimise &amp; launch</h5><p class="box-text">Core Web Vitals tuning, schema, cross-browser testing, then go live.</p><span class="btn">Step 05</span></div>
+          <div class="short-icon"><span class="icon">🚀</span></div>
+          <div class="count-box"><h6 class="count">05</h6><h5 class="count-heading">Optimise &amp; launch</h5></div>
+        </div>
+        <div class="slice slice-4" style="--i:3">
+          <div class="icon-box"><span class="icon">📐</span><h5 class="heading">Brief &amp; Figma review</h5><p class="box-text">Read the design, the brand and the goals, and flag anything tricky early.</p><span class="btn">Step 01</span></div>
+          <div class="short-icon"><span class="icon">📐</span></div>
+          <div class="count-box"><h6 class="count">01</h6><h5 class="count-heading">Brief &amp; Figma review</h5></div>
+        </div>
+        <div class="slice slice-5" style="--i:4">
+          <div class="icon-box"><span class="icon">🧩</span><h5 class="heading">Plan the structure</h5><p class="box-text">Map content into ACF fields, custom post types and reusable templates.</p><span class="btn">Step 02</span></div>
+          <div class="short-icon"><span class="icon">🧩</span></div>
+          <div class="count-box"><h6 class="count">02</h6><h5 class="count-heading">Plan the structure</h5></div>
+        </div>
+        <div class="lines line-1"></div><div class="lines line-2"></div><div class="lines line-3"></div><div class="lines line-4"></div><div class="lines line-5"></div>
+        <div class="logo-circle"><img src="avijit.jpg" alt="Avijit Sahani"></div>
+        <div class="circle-border"></div>
+      </div>
+  </div></div>
+</section>
+
 <section id="work">
   <div class="wrap">
-    <div class="eyebrow mono">03 / Selected work</div>
-    <h2 class="reveal">Selected projects</h2>
-    <div class="work">
-      <div class="card big reveal">
-        <span class="kind mono">Elementor + GSAP</span>
-        <h3>Horus Music</h3>
-        <p>Scroll-triggered timeline animations, an editable custom timeline widget and custom navigation menus, built with AI assistance.</p>
-        <div class="chips"><i>Elementor</i><i>GSAP</i><i>Custom widget</i></div>
-        <a class="visit mono" href="https://www.horusmusic.global/" target="_blank" rel="noopener">Visit site ↗</a>
+    <div class="sec-head"><div class="eyebrow mono">05 / Selected work</div>
+    <h2 class="reveal">Recent projects</h2></div>
+    <div class="ss-outer" id="ss_outer">
+      <div class="ss-inner">
+        <div class="ss-nav" id="ss_nav">
+          <div id="ss_indicator" class="ss-indicator"></div>
+          <div id="ss_ring" class="ss-ring"><div id="ss_fill" class="ss-fill"></div></div>
+        <div class="ss-item active" data-i="0">
+          <div class="ss-number">01</div>
+          <div class="ss-name">Horus Music</div>
+          <div class="ss-desc-wrapper"><div class="ss-desc-inner">
+            <div class="ss-desc">Scroll-triggered GSAP timeline animations, an editable custom timeline widget and custom navigation menus, built in Elementor.</div>
+            <div class="ss-designation">Elementor · GSAP<a href="https://www.horusmusic.global/" target="_blank" rel="noopener">Visit ↗</a></div>
+          </div></div>
+        </div>
+        <div class="ss-item" data-i="1">
+          <div class="ss-number">02</div>
+          <div class="ss-name">Health Access Partners</div>
+          <div class="ss-desc-wrapper"><div class="ss-desc-inner">
+            <div class="ss-desc">A complete healthcare consultancy website delivered in a single working day, with two custom interactive service widgets.</div>
+            <div class="ss-designation">Elementor · Custom widgets<a href="https://healthaccesspartners.co.uk/" target="_blank" rel="noopener">Visit ↗</a></div>
+          </div></div>
+        </div>
+        <div class="ss-item" data-i="2">
+          <div class="ss-number">03</div>
+          <div class="ss-name">Softplay Supplies</div>
+          <div class="ss-desc-wrapper"><div class="ss-desc-inner">
+            <div class="ss-desc">An animated 5-slice process wheel coded from scratch and turned into a fully editable Elementor widget, like the one above.</div>
+            <div class="ss-designation">GSAP · Elementor widget<a href="https://softplaysupplies.com/" target="_blank" rel="noopener">Visit ↗</a></div>
+          </div></div>
+        </div>
+        <div class="ss-item" data-i="3">
+          <div class="ss-number">04</div>
+          <div class="ss-name">Spire Spice</div>
+          <div class="ss-desc-wrapper"><div class="ss-desc-inner">
+            <div class="ss-desc">An Irish restaurant shop built from scratch: custom product listing layout, a quick-view modal and a streamlined ordering flow.</div>
+            <div class="ss-designation">WooCommerce · JS<a href="https://spirespice.ie/" target="_blank" rel="noopener">Visit ↗</a></div>
+          </div></div>
+        </div>
+        <div class="ss-item" data-i="4">
+          <div class="ss-number">05</div>
+          <div class="ss-name">Nowe</div>
+          <div class="ss-desc-wrapper"><div class="ss-desc-inner">
+            <div class="ss-desc">A custom plugin and Elementor widget for an FAQ accordion and course filters, with schema, deep-linking and multi-criteria ACF filtering.</div>
+            <div class="ss-designation">Plugin · ACF · Schema<a href="https://nowe.vwebsite.be/" target="_blank" rel="noopener">Visit ↗</a></div>
+          </div></div>
+        </div>
+        </div>
+        <div class="ss-image-area">
+          <div class="ss-ghost" id="ss_ghost"></div>
+          <div class="ss-image-wrapper r0" id="ss_wrapper"><div class="ss-image-card">
+            <div class="ss-slide active" id="ss_slide_0"><span class="ph">Horus Music</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fwww.horusmusic.global%2F?w=1200&h=900" alt="Horus Music website" loading="lazy" onerror="this.remove()"></div>
+            <div class="ss-slide" id="ss_slide_1"><span class="ph">Health Access Partners</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fhealthaccesspartners.co.uk%2F?w=1200&h=900" alt="Health Access Partners website" loading="lazy" onerror="this.remove()"></div>
+            <div class="ss-slide" id="ss_slide_2"><span class="ph">Softplay Supplies</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fsoftplaysupplies.com%2F?w=1200&h=900" alt="Softplay Supplies website" loading="lazy" onerror="this.remove()"></div>
+            <div class="ss-slide" id="ss_slide_3"><span class="ph">Spire Spice</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fspirespice.ie%2F?w=1200&h=900" alt="Spire Spice website" loading="lazy" onerror="this.remove()"></div>
+            <div class="ss-slide" id="ss_slide_4"><span class="ph">Nowe</span><img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fnowe.vwebsite.be%2F?w=1200&h=900" alt="Nowe website" loading="lazy" onerror="this.remove()"></div>
+          </div></div>
+        </div>
       </div>
-      <div class="card reveal">
-        <span class="kind mono">Healthcare consultancy</span>
-        <h3>Health Access Partners</h3>
-        <p>The complete website delivered in a single working day, with two custom widgets adding interactivity to “Our Core Services”.</p>
-        <div class="chips"><i>Elementor</i><i>Custom widgets</i></div>
-        <a class="visit mono" href="https://healthaccesspartners.co.uk/" target="_blank" rel="noopener">Visit site ↗</a>
-      </div>
-      <div class="card reveal">
-        <span class="kind mono">WooCommerce</span>
-        <h3>Bull Motif Mini Spares</h3>
-        <p>Automotive parts store built with Elementor, with a custom PHP product filter.</p>
-        <div class="chips"><i>WooCommerce</i><i>PHP filter</i></div>
-        <a class="visit mono" href="https://www.bullmotifminispares.co.uk/" target="_blank" rel="noopener">Visit site ↗</a>
-      </div>
-      <div class="card reveal">
-        <span class="kind mono">Restaurant e-commerce</span>
-        <h3>Spire Spice</h3>
-        <p>Irish restaurant shop built from scratch: custom product listing layout, a dynamic quick-view modal and a streamlined ordering flow.</p>
-        <div class="chips"><i>WooCommerce</i><i>JS modal</i></div>
-        <a class="visit mono" href="https://spirespice.ie/" target="_blank" rel="noopener">Visit site ↗</a>
-      </div>
-      <div class="card reveal">
-        <span class="kind mono">Custom Elementor widget</span>
-        <h3>Softplay Supplies</h3>
-        <p>Animated 5-slice process wheel coded from scratch and turned into a fully manageable Elementor widget with hover info boxes.</p>
-        <div class="chips"><i>GSAP</i><i>Elementor widget</i></div>
-        <a class="visit mono" href="https://softplaysupplies.com/" target="_blank" rel="noopener">Visit site ↗</a>
-      </div>
-      <div class="card reveal">
-        <span class="kind mono">Custom plugin</span>
-        <h3>Nowe</h3>
-        <p>WordPress plugin and Elementor widget for an FAQ accordion and course filters, with Schema markup, deep-linking and multi-criteria ACF filtering.</p>
-        <div class="chips"><i>Plugin</i><i>ACF</i><i>Schema</i></div>
-        <a class="visit mono" href="https://nowe.vwebsite.be/" target="_blank" rel="noopener">Visit site ↗</a>
-      </div>
-      <div class="card reveal">
-        <span class="kind mono">Full build</span>
-        <h3>Aurivantek</h3>
-        <p>Entire site built from scratch, including a custom-coded “Teams” tab widget engineered as a reusable, dynamic component.</p>
-        <div class="chips"><i>Elementor</i><i>Reusable widget</i></div>
-        <a class="visit mono" href="https://aurivantek.co.uk/" target="_blank" rel="noopener">Visit site ↗</a>
-      </div>
-      <div class="card reveal">
-        <span class="kind mono">Agency website</span>
-        <h3>Robus Marketing</h3>
-        <p>Digital marketing agency site with custom UI animations and multi-condition frontend logic.</p>
-        <div class="chips"><i>Animation</i><i>JavaScript</i></div>
-        <a class="visit mono" href="https://robusmarketing.com/" target="_blank" rel="noopener">Visit site ↗</a>
-      </div>
-      <div class="card reveal">
-        <span class="kind mono">Sibling brands</span>
-        <h3>Stepping Stones Training &amp; Red Jacket</h3>
-        <p>Custom WordPress frontend builds for two sister brand sites, with responsive styling and structured cross-linking between them.</p>
-        <div class="chips"><i>WordPress</i><i>Responsive</i></div>
-      </div>
-      <div class="card wide reveal">
-        <span class="kind mono">More international builds</span>
-        <h3>And many more</h3>
-        <p>Tier Global, Dentstock, Archus, Axius, Hekwinkel and Rufus Renovatie, plus ongoing agency work across the UK, Ireland and Europe.</p>
-      </div>
+    </div>
+    <div class="more-work reveal">
+      <a href="https://www.bullmotifminispares.co.uk/" target="_blank" rel="noopener"><b>Bull Motif Mini Spares</b>WooCommerce store with a custom PHP product filter ↗</a>
+      <a href="https://aurivantek.co.uk/" target="_blank" rel="noopener"><b>Aurivantek</b>Full build with a reusable custom “Teams” tab widget ↗</a>
+      <a href="https://robusmarketing.com/" target="_blank" rel="noopener"><b>Robus Marketing</b>Agency site with custom UI animations ↗</a>
+      <div><b>And more</b>Stepping Stones &amp; Red Jacket, Tier Global, Dentstock, Archus, Axius, Hekwinkel, Rufus Renovatie</div>
     </div>
   </div>
 </section>
 
 <section id="experience">
   <div class="wrap">
-    <div class="eyebrow mono">04 / Experience</div>
-    <h2 class="reveal">Where I've worked</h2>
-    <div class="timeline">
-      <div class="job now reveal">
-        <div class="when mono">Dec 2024 — Present</div>
-        <h3>Mid-Senior Web Developer <span class="co">· Outright Solutions (Crescentek)</span></h3>
-        <ul>
-          <li>Build WordPress websites for UK, Irish, European and international agency clients, with custom plugins, PHP shortcodes and custom Elementor, Cornerstone and Beaver Builder widgets.</li>
-          <li>Create interactive UI and animation with GSAP, JavaScript and CSS keyframes, including interactive wheels and scroll-triggered timelines.</li>
-          <li>Deliver ACF-based filter bars and custom WooCommerce product filtering and listing layouts.</li>
-          <li>Optimise page speed, Core Web Vitals and responsiveness, using AI tools to cut turnaround to 1–3 days per site.</li>
-        </ul>
-      </div>
-      <div class="job reveal">
-        <div class="when mono">Aug 2024 — Nov 2024</div>
-        <h3>WordPress Developer <span class="co">· Goranggo Solutions (GoWebbo)</span></h3>
-        <ul>
-          <li>Built and managed conversion-focused medical and dental websites for international clients.</li>
-          <li>Delivered sites from mockup to production with Cornerstone, custom CSS/SCSS and ACF-driven dynamic content.</li>
-        </ul>
-      </div>
-      <div class="job reveal">
-        <div class="when mono">May 2023 — Jul 2024</div>
-        <h3>WordPress Developer <span class="co">· Webskitters Technology Solutions</span></h3>
-        <ul>
-          <li>Promoted from HTML Developer to full-time WordPress Developer after 7 months.</li>
-          <li>Turned complex Figma designs into modular, pixel-perfect Elementor builds and worked with backend engineers on custom PHP widgets.</li>
-          <li>Built advanced WooCommerce platforms with ACF Pro and CPT UI, ahead of agency deadlines.</li>
-        </ul>
-      </div>
-      <div class="job reveal">
-        <div class="when mono">Oct 2022 — Apr 2023</div>
-        <h3>HTML Developer <span class="co">· BTN Infosolution</span></h3>
-        <ul>
-          <li>Wrote clean, semantic, accessible HTML/CSS mockups and mobile-first Bootstrap layouts.</li>
-        </ul>
+    <div class="sec-head"><div class="eyebrow mono">06 / Experience</div>
+    <h2 class="reveal">Four years, four teams, no gaps.</h2></div>
+    <div class="tl" id="timeline">
+      <div class="pl"><div class="pf" id="progressFill"></div></div>
+      <div class="steps">
+        <div class="step step-bottom"><div class="step-circle"></div><div class="step-content"><div class="step-label"><small>Oct 2022 — Apr 2023</small>HTML Developer</div><div class="step-description"><b>BTN Infosolution</b>Clean, semantic HTML/CSS mockups and mobile-first Bootstrap layouts.</div></div></div>
+        <div class="step step-top"><div class="step-circle"></div><div class="step-content"><div class="step-label"><small>May 2023 — Jul 2024</small>WordPress Developer</div><div class="step-description"><b>Webskitters Technology</b>Promoted from HTML Developer after 7 months. Pixel-perfect Elementor builds and WooCommerce platforms with ACF Pro.</div></div></div>
+        <div class="step step-bottom"><div class="step-circle"></div><div class="step-content"><div class="step-label"><small>Aug 2024 — Nov 2024</small>WordPress Developer</div><div class="step-description"><b>Goranggo Solutions (GoWebbo)</b>Conversion-focused medical and dental websites with Cornerstone, SCSS and ACF.</div></div></div>
+        <div class="step step-top"><div class="step-circle"></div><div class="step-content"><div class="step-label"><small>Dec 2024 — Present</small>Mid-Senior Web Developer</div><div class="step-description"><b>Outright Solutions (Crescentek)</b>Custom plugins and widgets, GSAP animation and Core Web Vitals work for UK, Irish and European clients, at 1–3 days per site.</div></div></div>
       </div>
     </div>
   </div>
@@ -337,7 +556,7 @@
 
 <section id="contact" class="contact">
   <div class="wrap">
-    <div class="eyebrow mono">05 / Contact</div>
+    <div class="eyebrow mono">07 / Contact</div>
     <h2 class="reveal">Let's build something together.</h2>
     <p class="reveal">Open to full-time and remote roles where I can keep building and learning. Drop me a line.</p>
     <div class="actions reveal">
@@ -366,6 +585,34 @@
     gsap.utils.toArray('section .reveal').forEach(el => {
       gsap.to(el, {opacity:1, y:0, duration:.8, ease:'power3.out', scrollTrigger:{trigger:el, start:'top 88%'}});
     });
+
+    /* ===== process wheel ===== */
+    gsap.set('#process .pie',{opacity:0,scale:.8});
+    gsap.set(['#process .logo-circle','#process .circle-border'],{opacity:0,scale:0});
+    gsap.set('#process .slice',{opacity:0,scale:.3});
+    gsap.set('#process .short-icon',{opacity:0});
+    gsap.set('#process .count-box',{opacity:0,scale:0});
+    gsap.set('#process .lines',{opacity:0});
+    var pt=gsap.timeline({scrollTrigger:{trigger:'#process .pie',start:'top 80%'}});
+    pt.to('#process .logo-circle',{opacity:1,scale:1,duration:.8,ease:'back.out(1.7)'})
+      .to('#process .circle-border',{opacity:1,scale:1,duration:.8,ease:'back.out(1.7)'})
+      .to('#process .pie',{opacity:1,scale:1,duration:1,ease:'power2.out'},'-=0.4')
+      .to('#process .slice',{opacity:1,scale:1,duration:.8,ease:'back.out(1.7)',stagger:.2},'-=0.6')
+      .to('#process .short-icon',{opacity:1,duration:.5,stagger:.2},'-=0.3')
+      .to('#process .count-box',{opacity:1,scale:1,duration:.6,ease:'back.out(1.7)',stagger:.2},'-=0.5')
+      .to('#process .count',{scale:1.2,duration:.2,stagger:.2},'-=0.8')
+      .to('#process .count',{scale:1,duration:.2,stagger:.2},'-=0.4')
+      .to('#process .lines',{opacity:1,duration:1},'-=0.6');
+
+    /* ===== experience timeline ===== */
+    var mob=window.innerWidth<=860, circles=document.querySelectorAll('.tl .step-circle'), labels=document.querySelectorAll('.tl .step-label'), descs=document.querySelectorAll('.tl .step-description');
+    var et=gsap.timeline({scrollTrigger:{trigger:'#timeline',start:'top 65%'}});
+    et.to('#progressFill',mob?{height:'100%',duration:4,ease:'power1.inOut'}:{width:'100%',duration:4,ease:'power1.inOut'});
+    circles.forEach(function(c,i){var d=i/(circles.length-1)*3.5;
+      et.to(c,{background:'#c6f432',boxShadow:'0 0 14px rgba(198,244,50,.85)',duration:.4},d);
+      et.to(labels[i],{opacity:1,duration:.5},d+.15);
+      et.to(descs[i],{opacity:1,duration:.5},d+.3);});
+
     document.querySelectorAll('[data-count]').forEach(el => {
       const end = +el.dataset.count, plus = el.hasAttribute('data-plus');
       const o = {v:0};
@@ -373,8 +620,34 @@
     });
   } else {
     document.querySelectorAll('.reveal').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+    document.querySelectorAll('.tl .step-label,.tl .step-description').forEach(el=>el.style.opacity=1);
     document.querySelectorAll('[data-count]').forEach(el => el.textContent = el.dataset.count + (el.hasAttribute('data-plus') ? '+' : ''));
   }
+
+  /* ===== projects slider ===== */
+  (function(){
+    var TOTAL=5,INTERVAL=4000,rc=['r0','r1','r2','r3','r4'],cur=0,auto=null,prog=null,start=0,paused=false;
+    var $=function(id){return document.getElementById(id)};
+    var nav=$('ss_nav'); if(!nav) return;
+    var items=nav.querySelectorAll('.ss-item');
+    function ind(i){var nr=nav.getBoundingClientRect(),ir=items[i].getBoundingClientRect(),c=ir.top-nr.top+ir.height/2;$('ss_indicator').style.top=(c-28)+'px';$('ss_ring').style.top=(c-28)+'px';}
+    function sel(i,user){
+      items[cur].classList.remove('active');items[i].classList.add('active');
+      $('ss_slide_'+cur).classList.remove('active');setTimeout(function(){$('ss_slide_'+i).classList.add('active')},50);
+      var w=$('ss_wrapper'),g=$('ss_ghost');rc.forEach(function(r){w.classList.remove(r)});w.classList.add(rc[i]);
+      g.style.transform='translateY(-50%) rotate('+[-5,-2.5,0,3,6][i]+'deg)';
+      cur=i;setTimeout(function(){ind(i)},430);if(user)restart();
+    }
+    function progress(){var f=$('ss_fill');f.style.height='0%';start=performance.now();cancelAnimationFrame(prog);
+      (function step(now){if(paused)return;var p=Math.min((now-start)/INTERVAL*100,100);f.style.height=p+'%';if(p<100)prog=requestAnimationFrame(step)})(start);}
+    function stop(){clearTimeout(auto);cancelAnimationFrame(prog);$('ss_fill').style.height='0%'}
+    function go(){stop();progress();auto=setTimeout(function(){sel((cur+1)%TOTAL,false);go()},INTERVAL)}
+    function restart(){stop();go()}
+    items.forEach(function(it){it.addEventListener('click',function(){sel(+it.dataset.i,true)})});
+    var o=$('ss_outer');o.addEventListener('mouseenter',function(){paused=true;stop()});o.addEventListener('mouseleave',function(){paused=false;restart()});
+    window.addEventListener('resize',function(){ind(cur)});
+    setTimeout(function(){ind(0);go()},150);
+  })();
 </script>
 </body>
 </html>
