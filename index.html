@@ -349,6 +349,38 @@
 
 
   @media(max-width:520px){.more-work{grid-template-columns:1fr}}
+  /* ===== 3D WATCH ===== */
+  .w3{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .w3-stage{position:relative;height:clamp(340px,min(70svh,106vw),640px);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;overflow:hidden;background:radial-gradient(ellipse 62% 78% at 50% 48%,#4a5060 0%,#2a2e39 46%,var(--bg2) 100%)}
+  .w3-stage.held{cursor:grabbing}
+  .w3-stage:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:var(--radius) var(--radius) 0 0}
+  .w3-still{position:absolute;inset:0;margin:auto;width:93.6%;height:94%;object-fit:contain;pointer-events:none;transition:opacity .5s .15s}
+  .w3-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}
+  .w3-stage.ready canvas{opacity:1}
+  .w3-stage.ready .w3-still{opacity:0}
+  .w3-hint{position:absolute;z-index:1;left:clamp(16px,2.4vw,28px);bottom:20px;font-size:13px;color:var(--text);background:rgba(12,13,16,.72);border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+  .w3-stage.used .w3-hint{opacity:0}
+  .w3-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 40px;padding:14px clamp(16px,2.4vw,28px);border-top:1px solid var(--line)}
+  .w3-looks{display:flex;flex-wrap:wrap;gap:0 24px;border:0}
+  .w3-looks legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .w3-looks label{position:relative;display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px;color:var(--muted);cursor:pointer;transition:color .2s}
+  .w3-looks label:hover,.w3-looks label:has(:checked){color:var(--text)}
+  .w3-looks input{position:absolute;opacity:0;width:1px;height:1px}
+  .w3-looks i{width:22px;height:22px;border-radius:50%;background:var(--dot);border:1px solid rgba(255,255,255,.35);outline:2px solid transparent;outline-offset:3px;transition:outline-color .2s}
+  .w3-looks input:checked+i{outline-color:var(--accent)}
+  .w3-looks input:focus-visible+i{outline-color:var(--text)}
+  .w3-slide{display:flex;align-items:center;gap:14px;flex:1 1 300px;min-width:0;max-width:460px;font-size:15px;color:var(--muted)}
+  .w3-slide input{--v:0%;-webkit-appearance:none;appearance:none;flex:1;min-width:0;height:44px;background:none;cursor:pointer}
+  .w3-slide input::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent) var(--v),#3a3f4b var(--v))}
+  .w3-slide input::-moz-range-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--accent) var(--v),#3a3f4b var(--v))}
+  .w3-slide input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:var(--accent);border:0}
+  .w3-slide input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--accent);border:0}
+  .w3-slide input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+  .w3-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;color:var(--muted);font-size:13px}
+  .w3-foot .btn{color:var(--text)}
+  @media(max-width:760px){.w3-hint{left:50%;bottom:10px;transform:translateX(-50%)}.w3-looks{justify-content:space-between;width:100%;gap:0 12px}.w3-slide{flex-basis:100%;max-width:none}}
+  @media(max-width:360px){.w3-looks{gap:0 8px}.w3-looks label{gap:6px;font-size:14px}.w3-looks i{width:18px;height:18px}}
+
   /* ===== EXPERIENCE TIMELINE ===== */
   .tl{position:relative;padding:0}
   .tl .steps{min-height:0}
@@ -821,6 +853,29 @@
   </div>
 </section>
 
+<section id="watch3d">
+  <div class="wrap">
+    <div class="sec-head"><div class="eyebrow mono">Interactive 3D</div>
+    <h2>A watch you can take apart.</h2>
+    <p>Norvane One is a concept watch for a fictional brand, modelled entirely in code. Turn it, open it up and try the other dials.</p></div>
+    <div class="w3">
+      <div class="w3-stage" id="w3Stage" tabindex="0" role="application" aria-label="3D watch. Use the arrow keys to turn it.">
+        <img class="w3-still" src="watch-still.webp" width="960" height="960" alt="" loading="lazy" draggable="false">
+        <span class="w3-hint mono" id="w3Hint">Loading the 3D watch</span>
+      </div>
+      <div class="w3-bar">
+        <fieldset class="w3-looks"><legend>Dial and strap</legend>
+          <label><input type="radio" name="w3look" value="silver" autocomplete="off" checked><i style="--dot:#d9dadb"></i>Silver</label>
+          <label><input type="radio" name="w3look" value="midnight" autocomplete="off"><i style="--dot:#1d3568"></i>Midnight</label>
+          <label><input type="radio" name="w3look" value="graphite" autocomplete="off"><i style="--dot:#2b2b2d"></i>Graphite</label>
+        </fieldset>
+        <label class="w3-slide"><span>Together</span><input type="range" id="w3Apart" min="0" max="100" value="0" autocomplete="off" aria-label="Take the watch apart"><span>Apart</span></label>
+      </div>
+    </div>
+    <div class="w3-foot"><span class="mono">Three.js, WebGL, Web Worker</span><a class="btn btn-ghost" href="https://avijitsahani-lab.github.io/norvane-watch-site/" target="_blank" rel="noopener">View site ↗</a></div>
+  </div>
+</section>
+
 <section id="experience">
   <div class="wrap">
     <div class="sec-head"><div class="eyebrow mono">06 / Experience</div>
@@ -1069,6 +1124,43 @@
     btns.forEach(function(b){b.addEventListener('click',function(){btns.forEach(function(x){x.classList.toggle('on',x===b)});f=b.dataset.f;apply()})});
     more.addEventListener('click',function(){open=true;apply()});
     cards.forEach(function(c,i){if(i>=LIMIT)c.classList.add('hide')}); if(cards.length<=LIMIT) wrap.classList.add('gone');
+  })();
+</script>
+<script>
+  /* ===== 3D watch: loads when the visitor gets near it ===== */
+  (function(){
+    var stage=document.getElementById('w3Stage'); if(!stage||!window.IntersectionObserver) return;
+    var slider=document.getElementById('w3Apart'), hint=document.getElementById('w3Hint'), box=document.getElementById('watch3d'),
+        looks=[].slice.call(box.querySelectorAll('input[name=w3look]')),
+        calm=matchMedia('(prefers-reduced-motion: reduce)').matches, live=null, touched=false;
+    function room(){var h=stage.clientHeight;return {w:stage.clientWidth,h:h,top:h*.03,bottom:h*.97,left:0}}
+    function paint(){slider.style.setProperty('--v',slider.value+'%')}
+    function look(){return looks.filter(function(i){return i.checked})[0].value}
+    slider.addEventListener('input',paint);
+    looks.forEach(function(i){i.addEventListener('change',function(){if(live) live.wear(i.value)})});
+    ['pointerdown','keydown'].forEach(function(t){box.addEventListener(t,function(e){touched=true;if(live&&stage.contains(e.target)) stage.classList.add('used')})});
+    /* shows once, by itself, that the watch opens; stops as soon as the visitor touches anything */
+    function show(){
+      var T=4600, from=performance.now();
+      (function step(now){
+        if(touched) return;
+        var p=Math.max(0,Math.min(1,(now-from)/T));
+        slider.value=62*Math.pow(Math.sin(Math.PI*p),1.5); slider.dispatchEvent(new Event('input'));
+        if(p<1) requestAnimationFrame(step);
+      })(from);
+    }
+    function start(){
+      import('/norvane-watch-site/embed/watch.js').then(function(m){return m.mountLive(stage,slider,calm,room)}).then(function(l){
+        live=l; l.wear(look()); hint.textContent='Drag to turn';
+        requestAnimationFrame(function(){stage.classList.add('ready')});
+        if(calm) return;
+        new IntersectionObserver(function(e,io){if(e[0].isIntersecting){io.disconnect();setTimeout(function(){if(!touched) show()},700)}},{threshold:.6}).observe(stage);
+      }).catch(function(){
+        hint.textContent='This browser could not start the 3D view'; box.querySelector('.w3-bar').style.display='none'; stage.style.cursor='default'; stage.removeAttribute('tabindex');
+      });
+    }
+    new IntersectionObserver(function(e,io){if(e[0].isIntersecting){io.disconnect();start()}},{rootMargin:'900px 0px'}).observe(stage);
+    if(window.gsap&&window.ScrollTrigger&&!calm) gsap.from('.w3',{y:50,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.w3',start:'top 88%'}});
   })();
 </script>
 </body>
